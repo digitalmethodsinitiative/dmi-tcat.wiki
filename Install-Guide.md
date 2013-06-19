@@ -1,19 +1,19 @@
 Installation has been tested on Linux and OSX.
 
-## Get the code
+### Get the code
 
 Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip or clone the GIT repository into your web directory: `git clone git@github.com:digitalmethodsinitiative/dmi-tcat.git`
 
-## Prerequisites
+### Prerequisites
 
 While capturing Twitter data from the streaming API does not need a lot of resources, the analysis of larger datasets (> 1 million tweets) can get very slow. We strongly recommend using an SSD for database storage. Adding RAM and optimizing the mysql configuration can also boost speed significantly.
 
-### Software
+**Software**
 * PHP >= 5.3 (also needs to be installed on the command line)
 * MySQL
 * @todo: include my.cnf example
 
-## Config
+### Config
 
 Modify config.php to reflect your setup, after copying a template file `cp dmi-tcat/config.php.example dmi-tcat/config.php`
 * fill in your mysql database credentials
@@ -32,12 +32,12 @@ Make analysis cache dir and make it writable by web server
 Make capture log dir  writeable by web server
 `chmod 777 dmi-tcat/capture/stream/logs`
 
-## Query bins
+### Query bins
 
 Add queries to be captured with the stream
 `cp dmi-tcat/querybins.php.example dmi-tcat/querybins.php`
 
-### Explanation:
+**Explanation**
 DMI-TCAT uses the concept of “bins” to allow the capture of multiple keywords into a single dataset. A bin is defined by a list of keywords.
 
 For the general way the Twitter streaming API matches keywords, please see:
@@ -50,7 +50,7 @@ There are three types of queries:
 
 example bin: (globalwarming,global warming,’climate change’)
 
-## Run stream
+### Run stream
 
 NOW YOU are ready to test things.
 
@@ -60,7 +60,7 @@ Make crontab for capturing tweets from the stream (controller.php then checks ea
 _Keep in Mind that can only connect to one Twitter stream per IP address_
 
 
-## Expand URLs
+### Expand URLs
 
 Many URLs in Twitter are shortened. In order to find the end point of a shortened URL, Eelke Hermens has made a Python script which parallelizes url expansion. To use the script, edit dmi-tcat/helpers/urlexpand.py and fill in the database credentials in the line starting with db = MYSQLdb.connect TRY IT OUT FIRST AND WHEN IT WORKS install a crontab which finds the shortened URLs each hour and expands them:
 `0 * * * * . /var/www/dmi-tcat/helpers/urlexpand.sh` Make sure /var/www/dmi-tcat reflects your install location
