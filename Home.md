@@ -9,6 +9,6 @@ Check out these screenshots to get an idea:
 * [Some of the file exports](https://tools.digitalmethods.net/coword/dmi-tcat_files/interface_exports.png)
 
 Further Information:
-[Install Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)
-[FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ/)
-[Credits](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Credits/)
+* [Install Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)
+* [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ/)
+* [Credits](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Credits/)
