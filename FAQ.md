@@ -1,3 +1,2 @@
 # FAQ
-## How do I install this?
-Your download the files.
+Will be filled further down the road.
