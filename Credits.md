@@ -1,13 +1,13 @@
 The DMI-TCAT is being developed by the [Digital Methods Initiative] (https://www.digitalmethods.net) at the [University of Amsterdam](http://www.uva.nl).
 
-## Main developers
-Erik Borra (personal page) 
-Bernhard Rieder
+### Main developers
+Erik Borra ([personal page](http://erikborra.net)) 
+Bernhard Rieder ([personal page](http://rieder.polsys.net)) 
 
-## Contributions
+### Contributions
 Eelke Hermens (URl expansion)
 
-## We used
+### We used
 MySQL
 PHP
 Python
