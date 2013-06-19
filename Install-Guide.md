@@ -1,3 +1,5 @@
+Installation has been tested on Linux and OSX.
+
 ## Get the code
 
 Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip or clone the GIT repository into your web directory: `git clone git@github.com:digitalmethodsinitiative/dmi-tcat.git`
@@ -7,9 +9,9 @@ Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archi
 While capturing Twitter data from the streaming API does not need a lot of resources, the analysis of larger datasets (> 1 million tweets) can get very slow. We strongly recommend using an SSD for database storage. Adding RAM and optimizing the mysql configuration can also boost speed significantly.
 
 ### Software
-* PHP >= 5.3
+* PHP >= 5.3 (also needs to be installed on the command line)
 * MySQL
-* include my.cnf example
+* @todo: include my.cnf example
 
 ## Config
 
