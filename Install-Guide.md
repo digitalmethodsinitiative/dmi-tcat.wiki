@@ -1,1 +1,64 @@
-Download files
+## Get the code
+
+Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip or clone the GIT repository into your web directory: `git clone git@github.com:digitalmethodsinitiative/dmi-tcat.git`
+
+## Prerequisites
+
+While capturing Twitter data from the streaming API does not need a lot of resources, the analysis of larger datasets (> 1 million tweets) can get very slow. We strongly recommend using an SSD for database storage. Adding RAM and optimizing the mysql configuration can also boost speed significantly.
+
+### Software
+* PHP >= 5.3
+* MySQL
+* include my.cnf example
+
+## Config
+
+Modify config.php to reflect your setup, after copying a template file `cp dmi-tcat/config.php.example dmi-tcat/config.php`
+* fill in your mysql database credentials
+ * In your mysql run the following command to create a database `CREATE DATABASE twittercapture DEFAULT CHARSET utf8;`
+ * Make sure the user has the rights to create new tables within the specified database
+* insert your OAuth API key from twitter
+  * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps
+  * From the application details page copy the consumer key and consumer secret into the place in this code marked with ($twitter_consumer_key and $twitter_consumer_secret)
+  * Create an access token and copy the access token and access token secret into the place in this code marked with ($twitter_user_token and $twitter_user_secret)
+* get a Klout key (optional, only used for capture/klout/capture.php)
+* make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
+
+Make analysis cache dir and make it writable by web server
+`mkdir dmi-tcat/analysis/cache; chmod 777 dmi-tcat/analysis/cache;`
+
+Make capture log dir  writeable by web server
+`chmod 777 dmi-tcat/capture/stream/logs`
+
+## Query bins
+
+Add queries to be captured with the stream
+`cp dmi-tcat/querybins.php.example dmi-tcat/querybins.php`
+
+### Explanation:
+DMI-TCAT uses the concept of “bins” to allow the capture of multiple keywords into a single dataset. A bin is defined by a list of keywords.
+
+For the general way the Twitter streaming API matches keywords, please see:
+https://dev.twitter.com/docs/streaming-apis/parameters#track
+
+There are three types of queries:
+1. a single word/hashtag (straightforward, but consider: Twitter does not do partial matching on words, i.e. [twitter] will get tweets with [twitter], [#twitter] but not [twitteraddiction])
+2. two or more words (works like an AND operator, i.e. [global warming] will find tweets that have both global and warming in any position in the tweet, e.g. "life is global but not warming")
+3. exact phrases (['global warming'] will get only tweets with the exact phrase; beware, however: due to how the streaming API works, tweets are captured in the same way as in 2, but tweets that do not match the exact phase are thrown away)
+
+example bin: (globalwarming,global warming,’climate change’)
+
+## Run stream
+
+NOW YOU are ready to test things.
+
+Make crontab for capturing tweets from the stream (controller.php then checks each minute whether the capture script is still running): 
+`* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)` Make sure /var/www/dmi-tcat reflects your install location
+
+_Keep in Mind that can only connect to one Twitter stream per IP address_
+
+
+## Expand URLs
+
+Many URLs in Twitter are shortened. In order to find the end point of a shortened URL, Eelke Hermens has made a Python script which parallelizes url expansion. To use the script, edit dmi-tcat/helpers/urlexpand.py and fill in the database credentials in the line starting with db = MYSQLdb.connect TRY IT OUT FIRST AND WHEN IT WORKS install a crontab which finds the shortened URLs each hour and expands them:
+`0 * * * * . /var/www/dmi-tcat/helpers/urlexpand.sh` Make sure /var/www/dmi-tcat reflects your install location
