@@ -10,6 +10,7 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 
 **Software**
 * PHP >= 5.3 (also needs to be installed on the command line)
+* PHP Curl module
 * MySQL
 * @todo: include my.cnf example
 
