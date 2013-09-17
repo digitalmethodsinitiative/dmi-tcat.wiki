@@ -14,6 +14,12 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 * MySQL
 * @todo: include my.cnf example
 
+### Database setup
+
+Create a MySQL database and a user to access the database.
+
+The user will need the following privileges on the database: CREATE, DROP, LOCK TABLES, ALTER, DELETE, INDEX, INSERT, SELECT,UPDATE,CREATE TEMPORARY TABLE
+
 ### Config
 
 Modify config.php to reflect your setup, after copying a template file `cp dmi-tcat/config.php.example dmi-tcat/config.php`
