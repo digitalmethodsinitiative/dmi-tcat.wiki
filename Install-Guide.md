@@ -11,6 +11,7 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 **Software**
 * PHP >= 5.3 (also needs to be installed on the command line)
 * PHP Curl module
+* Functioning sendmail binary for mail reports to work
 * MySQL
 * @todo: include my.cnf example
 
