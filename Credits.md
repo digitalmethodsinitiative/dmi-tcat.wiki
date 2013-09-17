@@ -6,6 +6,7 @@ The DMI-TCAT is being developed by the [Digital Methods Initiative] (https://www
 
 ### Contributions
 * Eelke Hermens (URl expansion)
+* Emile den Tex (database optimisation)
 
 ### We used
 * MySQL
@@ -13,4 +14,3 @@ The DMI-TCAT is being developed by the [Digital Methods Initiative] (https://www
 * Python
 * JavaScript+JQuery
 * tmhOAuth library
-
