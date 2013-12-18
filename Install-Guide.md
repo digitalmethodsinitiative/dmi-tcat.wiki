@@ -80,3 +80,20 @@ Many URLs in Twitter are shortened. In order to find the end point of a shortene
 `0 * * * * . /var/www/dmi-tcat/helpers/urlexpand.sh` Make sure /var/www/dmi-tcat reflects your install location
 
 For this to work, you will need the Python modules gevent, greenlet and mysqldb installed.
+
+### Log rotation
+
+If you are an administrator on a Linux distribution, rotating your log files automatically is easy. As root, put the following in /etc/logrotate.d/tcat
+
+    /var/www/logs/controller.log /var/www/logs/track.log /var/www/logs/follow.log /var/www/logs/onepercent.log  
+    { 
+     weekly  
+     rotate 8  
+     compress  
+     delaycompress  
+     missingok  
+     ifempty  
+     create 644 www-data www-data  
+    }
+
+Please make sure the paths are correct, and make sure that www-data www-data is replaced by the correct user and group owner of the logs directory.
