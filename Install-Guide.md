@@ -27,12 +27,14 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * fill in your mysql database credentials
  * In your mysql run the following command to create a database `CREATE DATABASE twittercapture DEFAULT CHARSET utf8;`
  * Make sure the user has the rights to create new tables within the specified database
-* insert your OAuth API key from twitter
+* Define the capturing role you would like to use: currently only 'track', for keyword based gathering of tweets, is documented in this install guide.
+* insert your OAuth API key from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
   * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps
   * From the application details page copy the consumer key and consumer secret into the place in this code marked with ($twitter_consumer_key and $twitter_consumer_secret)
   * Create an access token and copy the access token and access token secret into the place in this code marked with ($twitter_user_token and $twitter_user_secret)
 * get a Klout key (optional, only used for capture/klout/capture.php)
 * make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
+* Go over the other variables in the script and give them sensible values for your setup.
 
 Make analysis cache dir and make it writable by web server
 `mkdir dmi-tcat/analysis/cache; chmod 777 dmi-tcat/analysis/cache;`
