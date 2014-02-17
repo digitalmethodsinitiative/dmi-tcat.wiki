@@ -8,6 +8,9 @@ Check out these screenshots to get an idea:
 * [Selection and Overview](https://tools.digitalmethods.net/coword/dmi-tcat_files/interface_selection_and_overview.png)
 * [Some of the file exports](https://tools.digitalmethods.net/coword/dmi-tcat_files/interface_exports.png)
 
+This paper explains the rationale behind the tool and introduces some of the analytical possibilities:
+* Borra, Erik & Rieder, Bernhard (2014). Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets. Aslib Journal of Information Management 66(3).
+
 Further Information:
 * [Install Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)
 * [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ/)
