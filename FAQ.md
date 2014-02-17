@@ -1,5 +1,3 @@
-# FAQ
-
 ### How do I cite DMI-TCAT?
 
 Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets_. Aslib Journal of Information Management 66(3).
