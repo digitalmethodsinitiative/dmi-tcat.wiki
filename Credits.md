@@ -7,12 +7,12 @@ If you are using DMI-TCAT, please refer to this paper: Borra, Erik & Rieder, Ber
 * Bernhard Rieder - [personal page](http://rieder.polsys.net)
 
 ### Contributions
-* Eelke Hermens (URl expansion)
-* Emile den Tex (database optimisation)
+* [Emile den Tex](https://github.com/dentoir) (database optimisation and sentiment analysis)
+* [Eelke Hermens](https://github.com/eelkeh) (URl expansion)
 
 ### We used
 * MySQL
 * PHP
+* JavaScript and JQuery
+* [tmhOAuth](https://github.com/themattharris/tmhOAuth) library
 * Python
-* JavaScript+JQuery
-* tmhOAuth library
