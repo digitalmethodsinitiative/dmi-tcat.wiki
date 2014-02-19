@@ -26,8 +26,9 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * fill in your mysql database credentials
  * In your mysql run the following command to create a database `CREATE DATABASE twittercapture DEFAULT CHARSET utf8;`
  * Make sure the user has the rights to create new tables within the specified database
-* Define the capturing role you would like to use: (currently only 'track', for keyword based gathering of tweets, is documented in this install guide - the other two capturing options are very similar).
-* insert your OAuth API key from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
+* Define the capturing role you would like to use: 
+  * (currently only 'track', for keyword based gathering of tweets, is documented in this install guide; the other two capturing options are very similar).
+  * insert your OAuth API key from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
   * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
   * From the application details page copy the consumer key and consumer secret into the place in the code marked with ($twitter_consumer_key and $twitter_consumer_secret)
   * Create an access token and copy the access token and access token secret into the place in this code marked with ($twitter_user_token and $twitter_user_secret)
