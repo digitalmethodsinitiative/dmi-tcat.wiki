@@ -1,4 +1,4 @@
-### DMI-TCAT?
+### Why DMI-TCAT?
 We attempt to lower the barrier of entry to Twitter research by providing a freely available platform built on publicly available data  which requires little or no custom programming and scales to datasets of hundreds of millions of tweets using consumer hardware. DMI-TCAT provides robust and reproducible data capture and analysis, allow easy import and export of data, interlink with existing analytics software, and guarantee methodological transparency by publishing the source code.
 
 ### What kind of data can I capture?
