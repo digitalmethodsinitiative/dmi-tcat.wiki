@@ -1,4 +1,3 @@
-
 ### DMI-TCAT?
 We attempt to lower the barrier of entry to Twitter research by providing a freely available platform built on publicly available data  which requires little or no custom programming and scales to datasets of hundreds of millions of tweets using consumer hardware. DMI-TCAT provides robust and reproducible data capture and analysis, allow easy import and export of data, interlink with existing analytics software, and guarantee methodological transparency by publishing the source code.
 
@@ -44,8 +43,8 @@ We are currently running DMI-TCAT on a cheap Linux machine with four processor c
 
 ### How do I cite DMI-TCAT?
 
-Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets_. Aslib Journal of Information Management 66(3).
+When you use DMI-TCAT in an academic research project, please reference our paper about DMI-TCAT: Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets_. Aslib Journal of Information Management 66(3).
 
 ### Who uses DMI-TCAT?
 
-Thus far we know about DMI-TCAT's use in academic research projects at the following universities: Aalborg Universitet (Copenhagen, Denmark), Goldsmiths University (London, UK), Sciences-Po (Paris), University of Amsterdam (Amsterdam, the Netherlands), and Yale University (New Haven, USA).
+DMI-TCAT was originally developed for humanities and social science scholars studying Twitter data at the university of Amsterdam (the Netherlands). Since then it has also been used for empirical research projects at Aalborg Universitet (Copenhagen, Denmark), Goldsmiths University (London, UK), Sciences-Po (Paris), and Yale University (New Haven, USA).
