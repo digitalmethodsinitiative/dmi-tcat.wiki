@@ -66,7 +66,7 @@ example bin: [globalwarming,global warming,’climate change’]
 
 Now you are ready to test things.
 
-Make crontab for capturing tweets from the stream (controller.php then checks each minute whether the capture script is still running).
+Make crontab for capturing tweets from the stream (controller.php then checks each minute whether the capture scripts are still running).
 
 Use the command `crontab -e` to edit the crontab.
 
@@ -75,7 +75,7 @@ Add the next line add the end of the file.
 `* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
 Make sure /var/www/dmi-tcat reflects your install location
 
-_Keep in Mind that can only connect to one Twitter stream per IP address_
+_Keep in Mind that you can only connect to one Twitter stream per local IP address_ That means that if you have only one IP address on your machine, you can run either 'track', 'follow' or 'onepercent'.
 
 ### Configure authentication
 
