@@ -60,7 +60,7 @@ There are three types of queries:
 2. two or more words (works like an AND operator, i.e. [global warming] will find tweets that have both global and warming in any position in the tweet, e.g. "life is global but not warming")
 3. exact phrases (['global warming'] will get only tweets with the exact phrase; beware, however: due to how the streaming API works, tweets are captured in the same way as in 2, but tweets that do not match the exact phase are thrown away)
 
-example bin: (globalwarming,global warming,’climate change’)
+example bin: [globalwarming,global warming,’climate change’]
 
 ### Run stream
 
