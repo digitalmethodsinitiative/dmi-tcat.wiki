@@ -75,7 +75,7 @@ Add the next line add the end of the file.
 `* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
 Make sure /var/www/dmi-tcat reflects your install location
 
-_Keep in Mind that you can only connect to one Twitter stream per local IP address_ That means that if you have only one IP address on your machine, you can run either 'track', 'follow' or 'onepercent'.
+_Keep in Mind that you can only connect to one Twitter stream per local IP address._ That means that if you have only one IP address on your machine, you can run either 'track', 'follow' or 'onepercent'.
 
 ### Configure authentication
 
