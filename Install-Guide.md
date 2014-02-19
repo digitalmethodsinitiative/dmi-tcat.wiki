@@ -62,7 +62,7 @@ example bin: (globalwarming,global warming,’climate change’)
 
 ### Run stream
 
-NOW YOU are ready to test things.
+Now you are ready to test things.
 
 Make crontab for capturing tweets from the stream (controller.php then checks each minute whether the capture script is still running).
 
@@ -75,6 +75,9 @@ Make sure /var/www/dmi-tcat reflects your install location
 
 _Keep in Mind that can only connect to one Twitter stream per IP address_
 
+### Configure authentication
+
+Note that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's web interface. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
 
 ### Expand URLs
 
