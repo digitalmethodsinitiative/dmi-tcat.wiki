@@ -41,6 +41,10 @@ DMI-TCAT is written in PHP and organized around a MySQL database positioned betw
 ### What hardware do I need?
 We are currently running DMI-TCAT on a cheap Linux machine with four processor cores, a 512GB SSD, and 32GB of RAM, using the default LAMP stack. At the time of writing, we have captured over 700 million tweets and basic analyses for even the largest query bins – over fifty million tweets in a single dataset – generally complete in under a minute, allowing for iterative approaches to analysis. More complex forms of analysis, such as the creation of mention networks, can take several minutes to complete, however. 
 
+### Where can I learn more about DMI-TCAT?
+
+We have written an [academic paper](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#wiki-how-do-i-cite-dmi-tcat) about DMI-TCAT. It explains the rationale behind DMI-TCAT and introduces the various components of our toolset.
+
 ### How do I cite DMI-TCAT?
 
 When you use DMI-TCAT in an academic research project, please reference our paper about DMI-TCAT: Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets_. Aslib Journal of Information Management 66(3).
