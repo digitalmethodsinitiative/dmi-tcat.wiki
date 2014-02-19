@@ -4,4 +4,4 @@ Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset 
 
 ### How do I analyze DMI-TCAT's network outputs?
 
-Gephi Tutorial for working with DMI-TCAT's mention networks: http://www.youtube.com/watch?v=snPR8CwPld0
+We made a Gephi Tutorial for working with DMI-TCAT's mention networks: http://www.youtube.com/watch?v=snPR8CwPld0
