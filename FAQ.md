@@ -47,4 +47,4 @@ When you use DMI-TCAT in an academic research project, please reference our pape
 
 ### Who uses DMI-TCAT?
 
-DMI-TCAT was originally developed for humanities and social science scholars studying Twitter data at the university of Amsterdam (the Netherlands). Since then it has also been used for empirical research projects at Aalborg Universitet (Copenhagen, Denmark), Goldsmiths University (London, UK), Sciences-Po (Paris), and Yale University (New Haven, USA).
+DMI-TCAT was originally developed for humanities and social science scholars studying Twitter data at the university of Amsterdam (the Netherlands). It has also been used for empirical research projects at Aalborg Universitet (Copenhagen, Denmark), Goldsmiths University (London, UK), and Yale University (New Haven, USA). We'd love to hear about others using DMI-TCAT!
