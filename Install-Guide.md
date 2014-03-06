@@ -46,7 +46,7 @@ Make capture log dir writeable by web server
 Make proc dir writeable by web server
 `chmod 777 dmi-tcat/proc`
 
-### Authentication
+### Authentication and access
 
 Note that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's web interface. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
 
@@ -55,12 +55,18 @@ We recommend that you create two types of users: one for access of the analysis 
 Here is an example apache config:
 
     <Directory /var/www/dmi-tcat/>
+        # make sure directory lists are not possible
+        Options -Indexes
+        # basic authentication
         AuthType Basic
         AuthName "Restricted Files"
         AuthBasicProvider file
         AuthUserFile /etc/apache2/passwords # change this to the location of your password file generated with htpasswd
         Require user admin tcat # change admin by what you defined as ADMIN_USER in config.php, change tcat to whatever user you specified in the previous step
         DirectoryIndex index.html index.php
+        # some directories and files should not be accessible via the web
+        RewriteEngine on
+        RewriteRule ^(cli|helpers|import|logs|proc|config.php|capture/common|capture/klout|capture/pos|capture/search|capture/stream|/capture/user) - [F,L,NC]
     </Directory>
 
 ### Capturing tweets
