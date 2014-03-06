@@ -38,8 +38,8 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
 * Go over the other variables in the script and give them sensible values for your setup.
 
-Make analysis cache dir and make it writeable for the user with which you will run the capturing script
-`mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown yourusername dmi-tcat/analysis/cache;`
+Make analysis cache dir and make it writeable for the web server
+`mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;`
 
 Make capture log dir writeable for the user with which you will run the capturing script
 `chmod 755 dmi-tcat/logs; chown yourusername dmi-tcat/logs`
