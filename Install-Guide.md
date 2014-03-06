@@ -6,7 +6,7 @@ Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archi
 
 ### Prerequisites
 
-While capturing Twitter data from the streaming API does not need a lot of resources, the analysis of larger datasets (> 1 million tweets) can get very slow. We strongly recommend using an SSD for database storage. Adding RAM and optimizing the mysql configuration can also boost speed significantly. (@todo: include my.cnf example)
+While capturing Twitter data from the streaming API does not need a lot of resources, the analysis of larger datasets (> 1 million tweets) can get very slow. We strongly recommend using an SSD for database storage. Adding RAM and optimising the mysql configuration can also boost speed significantly. (@todo: include my.cnf example)
 
 **Software**
 * PHP >= 5.3 (also needs to be callable from the command line)
@@ -26,12 +26,14 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * fill in your mysql database credentials
  * In your mysql run the following command to create a database `CREATE DATABASE twittercapture DEFAULT CHARSET utf8;`
  * Make sure the user has the rights to create new tables within the specified database
-* Define the capturing role you would like to use: 
-  * (currently only 'track', for keyword based gathering of tweets, is documented in this install guide; the other two capturing options are very similar).
-  * insert your OAuth API key from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
+* Choose a capture role. DMI-TCAT allows you to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. As Twitter only allows you to connect to either one of them for any given IP address, and as most machines only have one IP address, you will have to choose either 'track', 'follow', or 'onepercent' and define that in CAPTUREROLES.
+* Insert your OAuth API key from Twitter. 
   * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
-  * From the application details page copy the consumer key and consumer secret into the place in the code marked with ($twitter_consumer_key and $twitter_consumer_secret)
-  * Create an access token and copy the access token and access token secret into the place in this code marked with ($twitter_user_token and $twitter_user_secret)
+  * From the application details page copy the consumer key and consumer secret into the place in the code marked with `$twitter_consumer_key` and `$twitter_consumer_secret`
+  * Create an access token and copy the access token and access token secret into the place in this code marked with `$twitter_user_token and $twitter_user_secret`
+  * If you chose 'track', insert your OAuth API key from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
+  * If you chose 'follow', insert your OAuth API key from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "follow")) {`
+  * If you chose 'onepercent', insert your OAuth API key from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "onepercent")) {`
 * make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
 * Go over the other variables in the script and give them sensible values for your setup.
 
@@ -44,29 +46,40 @@ Make capture log dir writeable by web server
 Make proc dir writeable by web server
 `chmod 777 dmi-tcat/proc`
 
-### Query bins
+### Authentication
 
-Add queries to be captured with the stream
-`cp dmi-tcat/querybins.php.example dmi-tcat/querybins.php`
+Note that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's web interface. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
 
-**Explanation**
-DMI-TCAT uses the concept of “bins” to allow the capture of multiple keywords into a single dataset. A bin is defined by a list of keywords.
+We recommend that you create two types of users: one for access of the analysis part (e.g. a user called tcat), and one for the person in charge of modifying query bins (e.g. a user called admin).
 
-For the general way the Twitter streaming API matches keywords, please see:
-https://dev.twitter.com/docs/streaming-apis/parameters#track
+Here is an example apache config:
 
-There are three types of queries:
-1. a single word/hashtag (straightforward, but consider: Twitter does not do partial matching on words, i.e. [twitter] will get tweets with [twitter], [#twitter] but not [twitteraddiction])
-2. two or more words (works like an AND operator, i.e. [global warming] will find tweets that have both global and warming in any position in the tweet, e.g. "life is global but not warming")
-3. exact phrases (['global warming'] will get only tweets with the exact phrase; beware, however: due to how the streaming API works, tweets are captured in the same way as in 2, but tweets that do not match the exact phase are thrown away)
+    <Directory /var/www/dmi-tcat/>
+        AuthType Basic
+        AuthName "Restricted Files"
+        AuthBasicProvider file
+        AuthUserFile /etc/apache2/passwords # change this to the location of your password file generated with htpasswd
+        Require user admin tcat # change admin by what you defined as ADMIN_USER in config.php, change tcat to whatever user you specified in the previous step
+        DirectoryIndex index.html index.php
+    </Directory>
 
-example bin: [globalwarming,global warming,’climate change’]
+### Capturing tweets
+
+You can manage what is captured through BASE_URL/capture/index.php. Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [What is a query bin and how can i formulate queries](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ) for an explanation of the different types of queries you can make.
+
+Before going to the next step, make sure that you created at least one query bin.
 
 ### Run stream
 
-Now you are ready to test things.
+Now you are ready to test things. 
 
-Make crontab for capturing tweets from the stream (controller.php then checks each minute whether the capture scripts are still running).
+Creating a new bin in the previous step should have started either track.php, follow.php or onepercent.php on your machine. You can verify whether the script is running through the following commando: `ps aux | grep php`. If one of the scripts is listed, you can skip the next paragraph.
+
+Go to dmi-tcat/capture/stream and run track.php, follow.php, or onepercent.php depending on what you defined in CAPTUREROLES. See which error is returned and fix it.
+
+Check the logs to see whether anything unusual has happened. Go to dmi-tcat/logs and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
+
+A crontab is used to regularly check whether your capturing script is still inserting data (controller.php will check each minute whether the capture scripts are still up and running).
 
 Use the command `crontab -e` to edit the crontab.
 
@@ -74,12 +87,6 @@ Add the next line add the end of the file.
 
 `* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
 Make sure /var/www/dmi-tcat reflects your install location
-
-_Keep in Mind that you can only connect to one Twitter stream per local IP address._ That means that if you have only one IP address on your machine, you can run either 'track', 'follow' or 'onepercent'.
-
-### Configure authentication
-
-Note that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's web interface. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
 
 ### Expand URLs
 
