@@ -9,7 +9,8 @@ Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archi
 While capturing Twitter data from the streaming API does not need a lot of resources, the analysis of larger datasets (> 1 million tweets) can get slow. We strongly recommend using an SSD for database storage. Adding RAM and optimising the mysql configuration can also boost speed significantly. (@todo: include my.cnf example)
 
 **Software**
-* PHP >= 5.3 (also needs to be callable from the command line)
+* PHP >= 5.3 with the following:
+ * PHP cli so that it can be called from the command line too
  * PHP Curl module
  * PHP with --enable-pcntl
 * MySQL
