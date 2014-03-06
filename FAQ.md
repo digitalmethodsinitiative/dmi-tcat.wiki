@@ -11,9 +11,33 @@ Our tool connects to Twitter using the [tmhOAuth](https://github.com/themattharr
 * You can reconstruct a dataset from a list of ids and can export such a list as well. Along the same line, we provide import scripts for [yourTwapperKeeper](https://github.com/540co/yourTwapperKeeper) databases or a set of Twitter JSON files captured by other means (e.g. [streamR](http://cran.r-project.org/web/packages/streamR/)). 
 
 ### What is a query bin and how can I formulate queries?
-A collection is defined in a so-called “query bin”, i.e. a list of tracking criteria consisting of single or multiple keyword queries, hashtags, and specific phrases. For example, a bin like [globalwarming, ’global warming’, #IPCC] would retrieve all tweets containing one of these three query elements and combine them into a single dataset, stored as a group of related tables in the database. 
+A collection is defined in a so-called “query bin”, i.e. all tweets belonging to a set of queries, a set of users, or a on percent sample. Depending on the CAPTURE_ROLES defined in your config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, *or* retrieve a 'one percent' sample from the Twitter API. For example, a 'track' bin like [globalwarming, ’global warming’, #IPCC] would retrieve all tweets containing one of these three query elements and combine them into a single dataset, stored as a group of related tables in the database. 
 
-See Twitter's documentation on [tracking criteria](https://dev.twitter.com/docs/streaming-apis/parameters#track) on how to formulate correct queries.
+You can create and modify query bins at BASE_URL/capture/index.php. Following is an explanation of the types of queries one can make.
+
+#### Keyword track
+
+DMI-TCAT allows for three types of 'track' queries:
+
+1. a single word/hashtag. Consider that Twitter does not do partial matching on words, i.e. [twitter] will get tweets with [twitter], [#twitter] but not [twitteraddiction]
+2. two or more words: works like an AND operator, i.e. [global warming] will find tweets that have both [global] and [warming] in any position in the tweet, e.g. "life is global but not warming"
+3. exact phrases: ['global warming'] will get only tweets with the exact phrase. Beware, however that due to how the streaming API works, tweets are captured in the same way as in 2, but tweets that do not match the exact phrase are thrown away. This means that you will request many more tweets from the Twitter API than you will see in your query bin - thus increasing the possibility that you will hit a [rate limit](https://dev.twitter.com/docs/faq#6861). E.g. if you specify a query like ['are we'] all tweets matching both [are] and [we] are retrieved, while DMI-TCAT only retains those with the exact phrase ['are we'].
+
+See the [track parameter documentation](https://dev.twitter.com/docs/streaming-apis/parameters#track) for how the Twitter streaming API matches keywords.
+
+You can track a maximum of 400 queries at the same time (for all query bins combined) and the total volume should never exceed 1% of global Twitter volume, at any specific moment in time.
+
+Example bin: [globalwarming,global warming,’climate change’]
+
+#### User sample
+
+For a follow bin you can only specify a comma-separated list of user IDs, indicating the users whose Tweets should be captured. See the [follow parameter documentation](https://dev.twitter.com/docs/streaming-apis/parameters#follow) for what tweets will be collected using this method. Note that you can only follow a maximum of 5000 user ids at the same time (for all query bins combined). 
+
+Example bin: [1304933132,1286333395,856010760,381660841,381453862,224572743]
+
+#### One percent sample
+
+Returns a small random sample of all public statuses. The Tweets returned by the default access level are the same, so if two different clients connect to this endpoint, they will see the same Tweets.
 
 ### Data selection?
 
