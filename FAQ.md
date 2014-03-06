@@ -55,9 +55,17 @@ All input fields accept multiple phrases or keywords to specify (AND) or expand 
 * Networks exports include mention and reply networks, co-hashtag graph, various bi-partite graphs
 * Experimental modules include the cascade, sentiment analysis, and associational profiler
 
+#### How do I analyze DMI-TCAT's tabular outputs?
+
+When an analysis has finished a link to the resulting CSV or TSV file will be displayed. Such files are text files in which the data columns are separated by a tab (sometimes referred to as '\t') or by a comma. You will have to save the text file to your computer: right-click the link and then click save as. Now you can open the file in a spreadsheet program or [open refine](http://openrefine.org/). To import the text file, have a look at the following guides. Remember that the data is tab ('\t') or comma (,) separated.
+* [Microsoft Excel](http://office.microsoft.com/en-001/excel-help/import-or-export-text-txt-or-csv-files-HP010099725.aspx)
+* [iWork Numbers](http://support.apple.com/kb/PH9923)
+* [Open Office Calc](https://wiki.openoffice.org/wiki/Documentation/FAQ/Calc/Files/How_do_I_open_a_tab-delimited_file_in_OpenOffice.org_Spreadsheet%3F_What_if_I_have_a_different_type_of_delimiter%3F)
+* [Libre Office Calc](https://help.libreoffice.org/Calc/Importing_and_Exporting_CSV_Files)
+
 #### How do I analyze DMI-TCAT's network outputs?
 
-We made a Gephi Tutorial for working with DMI-TCAT's mention networks: http://www.youtube.com/watch?v=snPR8CwPld0
+Both the GDF and GEXF exports can be opened with [Gephi](http://www.gephi.org). We made a Gephi tutorial for working with DMI-TCAT's mention networks: http://www.youtube.com/watch?v=snPR8CwPld0
 
 ### What is the general architecture of DMI-TCAT?
 DMI-TCAT is written in PHP and organized around a MySQL database positioned between the capture and analysis parts of the system. Data are retrieved by different modules controlled in regular intervals by a supervisor script (using the cron scheduler present in all Unix-like operating systems), which checks whether the capturing processes are running and, if necessary, restarts them. A separate script translates shortened URLs. Database contents are analyzed in a two-stage process: the selection of a subsample precedes the application of various analytical techniques. 
