@@ -15,4 +15,5 @@ The following paper explains the rationale behind the tool and introduces some o
 * [Credits](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Credits/)
 
 ## Screenshots
-![Some of the file exports of DMI-TCAT](https://tools.digitalmethods.net/coword/dmi-tcat_files/dmi-tcat-interface.png)
+![Analysis interface of DMI-TCAT](https://tools.digitalmethods.net/coword/dmi-tcat_files/dmi-tcat-interface.png)
+![Query manager interface of DMI-TCAT](https://tools.digitalmethods.net/coword/dmi-tcat_files/dmi-tcat-query-manager.png)
