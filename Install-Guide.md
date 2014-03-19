@@ -42,10 +42,10 @@ Make analysis cache dir and make it writeable for the web server
 `mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;`
 
 Make capture log dir writeable for the user with which you will run the capturing script
-`chmod 755 dmi-tcat/logs; chown yourusername dmi-tcat/logs`
+`mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs; sudo chown yourusername dmi-tcat/logs`
 
 Make proc dir writeable for the user with which you will run the capturing script
-`chmod 755 dmi-tcat/proc; chmod yourusername dmi-tcat/proc`
+`mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc; sudo chown yourusername dmi-tcat/proc`
 
 ### Authentication and access
 
