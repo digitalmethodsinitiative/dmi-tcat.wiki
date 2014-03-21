@@ -10,12 +10,12 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 
 **Software**
 * PHP >= 5.3 with the following:
- * PHP cli so that it can be called from the command line too
- * PHP-mysql
- * PHP mbstring
- * PHP Curl module
- * PHP with pcntl (make sure that pcntl is not disabled in your php.ini)
- * PHP with posix
+ * cli so that it can be called from the command line too
+ * mysql
+ * mbstring
+ * Curl module
+ * pcntl (make sure that pcntl is not disabled in your php.ini)
+ * posix
 * MySQL
 * Functioning sendmail binary for mail reports
 
