@@ -85,11 +85,15 @@ You can manage what is captured through BASE_URL/capture/index.php. Depending on
 
 Before going to the next step, make sure that you created at least one query bin.
 
-### Run stream
+### Test capture
 
 Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php track.php`, `php follow.php`, or `php onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
 
 Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
+
+Refer to the list of [common problems](#commonproblems) if you notice error messages.
+
+### Install crontab
 
 DMI-TCAT uses a crontab to regularly check whether your capturing script is still inserting data; controller.php will check each minute whether the capture scripts are still up and running.
 
@@ -123,3 +127,7 @@ If you are an administrator on a Linux distribution, rotating your log files aut
     }
 
 Please make sure the paths are correct, and make sure that www-data www-data is replaced by the correct user and group owner of the logs directory.
+
+### <a name="commonproblems"></a>Common problems
+
+Sections needs to be extended.
