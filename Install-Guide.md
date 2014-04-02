@@ -132,11 +132,11 @@ Please make sure the paths are correct, and make sure that www-data www-data is 
 
 If a normal connection to Twitter cannot be established, our application will display the server response in the log file. Please study it carerefully because it will hint to a solution.
 
-###### 401 unauthorized header in server reply
+#### 401 unauthorized header in server reply
 
 This usually signifies incorrect credentials. Make sure you have edited config.php correctly and filled in the four neccessary authentication parameters in the section of the script you are running (track, follow or onepercent).
 
-###### 'error' => 'error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure'
+#### 'error' => 'error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure'
 
 If you see this cryptic looking message, it means your PHP installation does not accept the Twitter method of encrypting traffic. You are probably running this tool on Mac OS and using the Macports version of PHP. You will need to add a line of source code to work around this problem.
 
