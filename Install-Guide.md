@@ -115,7 +115,7 @@ For this to work, you will need the Python modules gevent, greenlet and mysqldb 
 
 If you are an administrator on a Linux distribution, rotating your log files automatically is easy. As root, put the following in /etc/logrotate.d/tcat
 
-    /var/www/logs/controller.log /var/www/logs/track.error.log /var/www/logs/follow.error.log /var/www/logs/onepercent.error.log  
+    /var/www/dmi-tcat/logs/controller.log /var/www/dmi-tcat/logs/track.error.log /var/www/dmi-tcat/logs/follow.error.log /var/www/dmi-tcat/logs/onepercent.error.log  
     { 
      weekly  
      rotate 8  
