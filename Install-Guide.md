@@ -1,4 +1,4 @@
-Installation has been tested on Linux and OSX.
+While DMI-TCAT's web interface is easy to use for non-technical people, installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. DMI-TCAT has been tested on both Linux and OSX.
 
 ### Get the code
 
@@ -40,13 +40,13 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
 * Go over the other variables in the script and give them sensible values for your setup.
 
-Make analysis cache dir and make it writeable for the web server
+Make analysis cache dir and make it writeable for the web server, e.g.:
 `mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;`
 
-Make capture log dir writeable for the user with which you will run the capturing script
+Make capture log dir writeable for the user with which you will run the capturing script, e.g.:
 `mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs; sudo chown yourusername dmi-tcat/logs`
 
-Make proc dir writeable for the user with which you will run the capturing script
+Make proc dir writeable for the user with which you will run the capturing script, e.g.:
 `mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc; sudo chown yourusername dmi-tcat/proc`
 
 ### Authentication and access
