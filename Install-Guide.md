@@ -111,7 +111,7 @@ Don't forget to restart your web server, e.g.: `sudo service apache2 graceful`
 
 ### Expand URLs
 
-Many URLs in Twitter are shortened. In order to find the end point of a shortened URL, [https://github.com/eelkeh](@eelkeh) has made a Python script which parallelizes url expansion. To use the script, edit dmi-tcat/helpers/urlexpand.py and fill in the database credentials in the line starting with db = MYSQLdb.connect. Try it out first and when it works you can install a crontab which finds the shortened URLs each hour and expands them:
+Many URLs in Twitter are shortened. In order to find the end point of a shortened URL, [@eelkeh](https://github.com/eelkeh) has made a Python script which parallelizes url expansion. To use the script, edit dmi-tcat/helpers/urlexpand.py and fill in the database credentials in the line starting with db = MYSQLdb.connect. Try it out first and when it works you can install a crontab which finds the shortened URLs each hour and expands them:
 `0 * * * * (cd /var/www/dmi-tcat/helpers; sh urlexpand.sh)` Make sure /var/www/dmi-tcat reflects your install location
 
 For this to work, you will need the Python modules gevent, greenlet and mysqldb installed.
