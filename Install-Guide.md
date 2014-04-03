@@ -21,7 +21,7 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 
 ### Database setup
 
-Create a MySQL database and a user to access the database. E.g. `CREATE DATABASE IF NOT EXISTS twittercapture DEFAULT CHARACTER SET utf8`
+Create a MySQL database and a database user to access it. E.g. `CREATE DATABASE IF NOT EXISTS twittercapture DEFAULT CHARACTER SET utf8`
 
 The user will need the following privileges on the database: CREATE, DROP, LOCK TABLES, ALTER, DELETE, INDEX, INSERT, SELECT,UPDATE,CREATE TEMPORARY TABLES
 
@@ -43,17 +43,17 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 Make analysis cache dir and make it writeable for the web server, e.g.:
 `mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;`
 
-Make capture log dir writeable for the user with which you will run the capturing script, e.g.:
+Make the capture log dir writeable for the user with which you will run the [capture scripts](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#test-capture), e.g.:
 `mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs; sudo chown yourusername dmi-tcat/logs`
 
-Make proc dir writeable for the user with which you will run the capturing script, e.g.:
+Make proc dir writeable for the user with which you will run the [capture scripts](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#test-capture), e.g.:
 `mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc; sudo chown yourusername dmi-tcat/proc`
 
 ### Authentication and access
 
 Note that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's web interface. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/). 
 
-We recommend that you create two types of users: one for access of the analysis part (e.g. a user called tcat), and one for the person in charge of modifying query bins (e.g. a user called admin).
+We recommend that you create two types of users who can access DMI-TCAT's web interface: one for access of the analysis part (e.g. a user called tcat), and one for the person in charge of modifying query bins (e.g. a user called admin).
 
 On Ubuntu you can do something like:
 
@@ -111,7 +111,7 @@ Many URLs in Twitter are shortened. In order to find the end point of a shortene
 
 For this to work, you will need the Python modules gevent, greenlet and mysqldb installed.
 
-### Log rotation
+### Log rotation (optional)
 
 If you are an administrator on a Linux distribution, rotating your log files automatically is easy. As root, put the following in /etc/logrotate.d/tcat
 
