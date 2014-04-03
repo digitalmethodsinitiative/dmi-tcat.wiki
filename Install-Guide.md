@@ -2,7 +2,7 @@ While DMI-TCAT's web interface is easy to use for non-technical people, installi
 
 ### Get the code
 
-Download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip or clone the GIT repository into your web directory: `git clone git@github.com:digitalmethodsinitiative/dmi-tcat.git`
+Clone the GIT repository into your web directory: `git clone git@github.com:digitalmethodsinitiative/dmi-tcat.git` or download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
 
 ### Prerequisites
 
@@ -23,7 +23,7 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 
 Create a MySQL database and a database user to access it. E.g. `CREATE DATABASE IF NOT EXISTS twittercapture DEFAULT CHARACTER SET utf8`
 
-The user will need the following privileges on the database: CREATE, DROP, LOCK TABLES, ALTER, DELETE, INDEX, INSERT, SELECT,UPDATE,CREATE TEMPORARY TABLES
+The database user will need the following privileges on the database: `CREATE, DROP, LOCK TABLES, ALTER, DELETE, INDEX, INSERT, SELECT,UPDATE,CREATE TEMPORARY TABLES`
 
 ### Config
 
@@ -40,18 +40,48 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
 * Go over the other variables in the script and give them sensible values for your setup.
 
-Make analysis cache dir and make it writeable for the web server, e.g.:
+Create the cache dir for exports and make it writeable for the web server, e.g.:
 `mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;`
 
-Make the capture log dir writeable for the user with which you will run the [capture scripts](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#test-capture), e.g.:
-`mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs; sudo chown yourusername dmi-tcat/logs`
+Create the capture log dir and set theappropriate permissions:
+`mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs;` 
 
-Make proc dir writeable for the user with which you will run the [capture scripts](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#test-capture), e.g.:
-`mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc; sudo chown yourusername dmi-tcat/proc`
+Create the proc dir and set theappropriate permissions:
+`mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc;`
+
+Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) as a different user than the one you are currently logged in as, you'll have to change write permissions for the logs and proc dir. E.g.:
+
+    sudo chown differentuser dmi-tcat/logs
+    sudo chown differentuser dmi-tcat/proc
+
+### Create your first query bin
+
+You can manage which tweets are captured through BASE_URL/capture/index.php. Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
+
+Before going to the next step, make sure that you created at least one query bin.
+
+### Test the capturing scripts
+
+Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php track.php`, `php follow.php`, or `php onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
+
+Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
+
+Refer to the list of [common problems](#commonproblems) if you notice any error messages.
+
+### Install crontab
+
+DMI-TCAT uses a crontab to regularly check whether your capturing script is still inserting data; controller.php will check each minute whether the capture scripts are still up and running.
+
+Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable.
+
+Add the following line add the end of the file.
+
+`* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
+Make sure /var/www/dmi-tcat reflects your install location
 
 ### Authentication and access
 
-Note that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's web interface. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/). 
+Note that the query manager is accessible via the Web and that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefor strongly recommend that you restrict who can access your DMI-TCAT's capture and analysis interfaces. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
 
 We recommend that you create two types of users who can access DMI-TCAT's web interface: one for access of the analysis part (e.g. a user called tcat), and one for the person in charge of modifying query bins (e.g. a user called admin).
 
@@ -77,36 +107,11 @@ Here is an example apache config to go along with it:
         RewriteRule ^(cli|helpers|import|logs|proc|config.php|capture/common|capture/klout|capture/pos|capture/search|capture/stream|/capture/user) - [F,L,NC]
     </Directory>
 
-Don't forget to restart your web server.
-
-### Capturing tweets
-
-You can manage what is captured through BASE_URL/capture/index.php. Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ) for an explanation of the different types of queries you can make.
-
-Before going to the next step, make sure that you created at least one query bin.
-
-### Test capture
-
-Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php track.php`, `php follow.php`, or `php onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
-
-Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
-
-Refer to the list of [common problems](#commonproblems) if you notice error messages.
-
-### Install crontab
-
-DMI-TCAT uses a crontab to regularly check whether your capturing script is still inserting data; controller.php will check each minute whether the capture scripts are still up and running.
-
-Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable.
-
-Add the following line add the end of the file.
-
-`* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
-Make sure /var/www/dmi-tcat reflects your install location
+Don't forget to restart your web server, e.g.: `sudo service apache2 graceful`
 
 ### Expand URLs
 
-Many URLs in Twitter are shortened. In order to find the end point of a shortened URL, Eelke Hermens has made a Python script which parallelizes url expansion. To use the script, edit dmi-tcat/helpers/urlexpand.py and fill in the database credentials in the line starting with db = MYSQLdb.connect. Try it out first and when it works you can install a crontab which finds the shortened URLs each hour and expands them:
+Many URLs in Twitter are shortened. In order to find the end point of a shortened URL, [https://github.com/eelkeh](@eelkeh) has made a Python script which parallelizes url expansion. To use the script, edit dmi-tcat/helpers/urlexpand.py and fill in the database credentials in the line starting with db = MYSQLdb.connect. Try it out first and when it works you can install a crontab which finds the shortened URLs each hour and expands them:
 `0 * * * * (cd /var/www/dmi-tcat/helpers; sh urlexpand.sh)` Make sure /var/www/dmi-tcat reflects your install location
 
 For this to work, you will need the Python modules gevent, greenlet and mysqldb installed.
@@ -130,7 +135,7 @@ Please make sure the paths are correct, and make sure that www-data www-data is 
 
 ### <a name="commonproblems"></a>Common problems
 
-If a normal connection to Twitter cannot be established, our application will display the server response in the log file. Please study it carerefully because it will hint to a solution.
+If a normal connection to Twitter cannot be established, our application will display the server response in the log file. Please study it carefully because it will hint to a solution.
 
 #### 401 unauthorized header in server reply
 
@@ -138,6 +143,4 @@ This usually signifies incorrect credentials. Make sure you have edited config.p
 
 #### 'error' => 'error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure'
 
-If you see this cryptic looking message, it means your PHP installation does not accept the Twitter method of encrypting traffic. You are probably running this tool on Mac OS and using the Macports version of PHP. You will need to add a line of source code to work around this problem.
-
-https://github.com/digitalmethodsinitiative/dmi-tcat/issues/8#issuecomment-37349887
+If you see this cryptic looking message, it means your PHP installation does not accept the Twitter method of encrypting traffic. You are probably running this tool on Mac OS and using the Macports version of PHP. You will need to add a line of source code to work around this problem. See this [issue](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/8#issuecomment-37349887) for more information.
