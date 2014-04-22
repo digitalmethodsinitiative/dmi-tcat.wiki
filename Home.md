@@ -7,7 +7,7 @@ DMI-TCAT provides robust and reproducible data capture and analysis, and interli
 Check out the screenshots below to get an idea of the selection and overview as well as some of the possible file exports. 
 
 The following paper explains the rationale behind the tool and introduces some of the analytical possibilities:
-* Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets._ Aslib Journal of Information Management 66(3).
+* Borra, Erik & Rieder, Bernhard (2014). _[Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets](http://www.emeraldinsight.com/journals.htm?issn=2050-3806&volume=66&issue=3&articleid=17109516&show=abstract)._ Aslib Journal of Information Management 66(3).
 
 ## Further Information
 * [Install Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)
