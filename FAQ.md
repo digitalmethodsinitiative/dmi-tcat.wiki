@@ -81,7 +81,7 @@ We have written an [academic paper](http://www.emeraldinsight.com/journals.htm?i
 
 ### How do I cite DMI-TCAT?
 
-When you use DMI-TCAT in an academic research project, please reference our paper about DMI-TCAT: Borra, Erik & Rieder, Bernhard (2014). _[http://www.emeraldinsight.com/journals.htm?issn=2050-3806&volume=66&issue=3&articleid=17109516&show=abstract](Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets)_. Aslib Journal of Information Management 66(3).
+When you use DMI-TCAT in an academic research project, please reference our paper about DMI-TCAT: Borra, Erik & Rieder, Bernhard (2014). _[Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets](http://www.emeraldinsight.com/journals.htm?issn=2050-3806&volume=66&issue=3&articleid=17109516&show=abstract)_. Aslib Journal of Information Management 66(3).
 
 ### Who uses DMI-TCAT?
 
