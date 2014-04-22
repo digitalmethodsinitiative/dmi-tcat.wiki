@@ -77,11 +77,11 @@ We are currently running DMI-TCAT on a cheap Linux machine with four processor c
 
 ### Where can I learn more about DMI-TCAT?
 
-We have written an [academic paper](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#wiki-how-do-i-cite-dmi-tcat) about DMI-TCAT. It explains the rationale behind DMI-TCAT and introduces the various components of our toolset.
+We have written an [academic paper](http://www.emeraldinsight.com/journals.htm?issn=2050-3806&volume=66&issue=3&articleid=17109516&show=abstract) about DMI-TCAT. It explains the rationale behind DMI-TCAT and introduces the various components of our toolset.
 
 ### How do I cite DMI-TCAT?
 
-When you use DMI-TCAT in an academic research project, please reference our paper about DMI-TCAT: Borra, Erik & Rieder, Bernhard (2014). _Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets_. Aslib Journal of Information Management 66(3).
+When you use DMI-TCAT in an academic research project, please reference our paper about DMI-TCAT: Borra, Erik & Rieder, Bernhard (2014). _[http://www.emeraldinsight.com/journals.htm?issn=2050-3806&volume=66&issue=3&articleid=17109516&show=abstract](Programmed Method. Developing a Toolset for Capturing and Analyzing Tweets)_. Aslib Journal of Information Management 66(3).
 
 ### Who uses DMI-TCAT?
 
