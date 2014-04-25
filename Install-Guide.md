@@ -62,7 +62,7 @@ Before going to the next step, make sure that you created at least one query bin
 
 ### Test the capturing scripts
 
-Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php track.php`, `php follow.php`, or `php onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
+Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php dmitcat_track.php`, `php dmitcat_follow.php`, or `php dmitcat_onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
 
 Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
 
