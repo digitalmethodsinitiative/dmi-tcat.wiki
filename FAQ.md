@@ -41,6 +41,26 @@ Example bin: [1304933132,1286333395,856010760,381660841,381453862,224572743]
 
 Returns a small random sample of all public statuses. The Tweets returned by the default access level are the same, so if two different clients connect to this endpoint, they will see the same Tweets.
 
+### Import
+
+We currently provide two ways to import externally retrieved data into DMI-TCAT.
+
+#### yourTwapperKeeper
+
+The yourTwapperKeeper import (ytk) script will parse the tweets captured by ytk and extract hashtags and mentions. As ytk did not capture all available fields from Twitter's API, you will not be able to do such analyses as 'Social graph by in_reply_to_status_id' and 'geo location exports'.
+
+To import data from ytk, go to `dmi-tcat/import` and edit the file `import-yourTwapperKeeper.php`. On lines 11 to 22 you will have to specify the database credentials and table / querybin names for both the ytk database and the dmi-tcat database. When you finished editing, save the file and run it as follows: `php import-yourTwapperKeeper.php`.  When the script has completed the analysis and capture web interfaces will show the imported data set. Repeat the previous steps for each ytk table you would like to import.
+
+#### JSON dump
+
+The `import-jsondump.php` script imports a series of JSON files (retrieved via e.g. [StreamR](http://cran.r-project.org/web/packages/streamR/streamR.pdf)) into DMI-TCAT.
+
+To import the data, go to `dmi-tcat/import` and edit the file `import-jsondump.php`. On line 10 you will have to provide the name of the query bin in which you would like to store the data. On line 12 you will have to specify the directory containing the JSON files you would like to import. On line 14 you can specify the way in which the data was retrieved (via the track or follow API) and on line 16 you can specify the queries with which the data was retrieved. When you finished editing, save the file and run it as follows: `php import-jsondump.php`. When the script has completed the analysis and capture web interfaces will show the imported data set.
+
+#### Gnip
+
+We have an experimental script to import data from Gnip. If you would like to use it, please open a [new issue](https://github.com/digitalmethodsinitiative/dmi-tcat/issues) and we will send it to you.
+
 ### Data selection?
 
 DMI-TCAT enables the flexible constitution of a subsample. After selecting a dataset, as defined by a query bin, different techniques to filter the dataset are available. By sub-selecting from the dataset, you can zoom in on a specific time period or on tweets matching certain criteria. You can choose to:
