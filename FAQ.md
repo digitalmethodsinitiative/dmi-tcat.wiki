@@ -90,7 +90,7 @@ Both the GDF and GEXF exports can be opened with [Gephi](http://www.gephi.org). 
 ### What is the general architecture of DMI-TCAT?
 DMI-TCAT is written in PHP and organized around a MySQL database positioned between the capture and analysis parts of the system. Data are retrieved by different modules controlled in regular intervals by a supervisor script (using the cron scheduler present in all Unix-like operating systems), which checks whether the capturing processes are running and, if necessary, restarts them. A separate script translates shortened URLs. Database contents are analyzed in a two-stage process: the selection of a subsample precedes the application of various analytical techniques. 
 
-![DMI-TCAT architecture](https://tools.digitalmethods.net/coword/dmi-tcat_files/dmi-tcat-architecture.png)
+![DMI-TCAT architecture](https://files.digitalmethods.net/dmi-tcat_files/dmi-tcat-architecture.png)
 
 ### What hardware do I need?
 We are currently running DMI-TCAT on a cheap Linux machine with four processor cores, a 512GB SSD, and 32GB of RAM, using the default LAMP stack. At the time of writing, we have captured over 700 million tweets and basic analyses for even the largest query bins – over fifty million tweets in a single dataset – generally complete in under a minute, allowing for iterative approaches to analysis. More complex forms of analysis, such as the creation of mention networks, can take several minutes to complete, however. 
