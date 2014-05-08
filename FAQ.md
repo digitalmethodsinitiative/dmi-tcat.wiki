@@ -49,7 +49,7 @@ We currently provide two ways to import externally retrieved data into DMI-TCAT.
 
 The yourTwapperKeeper import (ytk) script will parse the tweets captured by ytk and extract hashtags and mentions. As ytk did not capture all available fields from Twitter's API, you will not be able to do such analyses as 'Social graph by in_reply_to_status_id' and 'geo location exports'.
 
-To import data from ytk, go to `dmi-tcat/import` and edit the file `import-yourTwapperKeeper.php`. On lines 11 to 22 you will have to specify the database credentials and table / querybin names for both the ytk database and the dmi-tcat database. When you finished editing, save the file and run it as follows: `php import-yourTwapperKeeper.php`.  When the script has completed the analysis and capture web interfaces will show the imported data set. Repeat the previous steps for each ytk table you would like to import.
+To import data from ytk, go to `dmi-tcat/import` and edit the file `import-yourTwapperKeeper.php`. On lines 11 to 22 you will have to specify database credentials for both databases, as well as the ytk table from which you would like to import the data (e.g. z_24) and the DMI-TCAT query bin in which you would like to import the data (e.g. ytk_z_24). When you finished editing, save the file and run it as follows: `php import-yourTwapperKeeper.php`.  When the script has completed the analysis and capture web interfaces will show the imported data set. Repeat the previous steps for each ytk table you would like to import.
 
 #### JSON dump
 
