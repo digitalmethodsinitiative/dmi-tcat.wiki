@@ -33,7 +33,7 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * Insert your OAuth API key from Twitter. 
   * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
   * From the application details page copy the consumer key and consumer secret into the place in the code marked with `$twitter_consumer_key` and `$twitter_consumer_secret` (in the right block, see just below)
-  * Create an access token and copy the access token and access token secret into the place in this code marked with `$twitter_user_token and $twitter_user_secret`
+  * Create an access token and copy the access token and access token secret into the place in this code marked with `$twitter_user_token and $twitter_user_secret` (in the right block, see just below)
   * If you chose 'track', insert your OAuth API keys from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
   * If you chose 'follow', insert your OAuth API keys from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "follow")) {`
   * If you chose 'onepercent', insert your OAuth API keys from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "onepercent")) {`
