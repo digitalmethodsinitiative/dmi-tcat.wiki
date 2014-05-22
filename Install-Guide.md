@@ -56,7 +56,7 @@ Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) 
 
 ### Create your first query bin
 
-You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER is not empty and htaccess not yet set up). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
+You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER in config.php is not empty and htaccess not yet set up - to test, clear ADMIN_USER). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
 
 Before going to the next step, make sure that you created at least one query bin.
 
