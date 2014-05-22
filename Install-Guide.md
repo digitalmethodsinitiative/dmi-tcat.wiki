@@ -32,11 +32,11 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * Choose a capture role. DMI-TCAT allows you to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. As Twitter only allows you to connect to either one of them for any given IP address, and as most machines only have one IP address, you will have to choose either 'track', 'follow', or 'onepercent' and define that in CAPTUREROLES.
 * Insert your OAuth API key from Twitter. 
   * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
-  * From the application details page copy the consumer key and consumer secret into the place in the code marked with `$twitter_consumer_key` and `$twitter_consumer_secret`
+  * From the application details page copy the consumer key and consumer secret into the place in the code marked with `$twitter_consumer_key` and `$twitter_consumer_secret` (in the right block, see just below)
   * Create an access token and copy the access token and access token secret into the place in this code marked with `$twitter_user_token and $twitter_user_secret`
-  * If you chose 'track', insert your OAuth API key from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
-  * If you chose 'follow', insert your OAuth API key from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "follow")) {`
-  * If you chose 'onepercent', insert your OAuth API key from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "onepercent")) {`
+  * If you chose 'track', insert your OAuth API keys from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
+  * If you chose 'follow', insert your OAuth API keys from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "follow")) {`
+  * If you chose 'onepercent', insert your OAuth API keys from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "onepercent")) {`
 * make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
 * Go over the other variables in the script and give them sensible values for your setup.
 
@@ -56,7 +56,7 @@ Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) 
 
 ### Create your first query bin
 
-You can manage which tweets are captured through BASE_URL/capture/index.php. Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
+You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER is not empty and htaccess not yet set up). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
 
 Before going to the next step, make sure that you created at least one query bin.
 
