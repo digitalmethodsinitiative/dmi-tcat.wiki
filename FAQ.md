@@ -43,7 +43,7 @@ Returns a small random sample of all public statuses. The Tweets returned by the
 
 #### Search
 
-You can retrieve tweets up to 7 days ago via [Twitter's REST API](https://dev.twitter.com/docs/api/1.1/get/search/tweets). Note that not all tweets will are made available via the REST API and that Twitter does not specify which tweets or dropped or why. 
+You can retrieve tweets up to 7 days ago via [Twitter's REST API](https://dev.twitter.com/docs/api/1.1/get/search/tweets). Note that not all tweets are made available via the REST API and that Twitter does not specify which tweets or dropped or why. 
 
 To search tweets via DMI-TCAT, edit `capture/search/search.php` and fill in the `$bin_name` to reflect the query bin where you want to store your tweets. Next fill in the `$keywords` which you want to track (note that instead of specifying a comma separated list, in this script the keywords should be separated by `OR`). Now, make sure that in your `config.php` you have some extra Twitter API keys defined [here](https://github.com/digitalmethodsinitiative/dmi-tcat/blob/master/config.php.example#L69). You can only do a limited amount of requests with one key. If you specify multiple keys, in the format `array("twitter_consumer_key" => "",
         "twitter_consumer_secret" => "",
