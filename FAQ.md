@@ -49,7 +49,7 @@ To search tweets via DMI-TCAT, edit `capture/search/search.php` and fill in the 
 
 When all is set up, you can run the script as follows: `cd capture/search; php search.php`. If the query bin already exists, it will ask you whether you are sure to capture tweets in the same query bin. If so, enter 'yes'.
 
-You can search a maximum number of 10 keywords at a time. If you have more than 10 keywords, just run the script multiple times.
+You can search a maximum number of 10 keywords at a time. If you have more than 10 keywords, just run the script multiple times with new keywords.
 
 ### Import
 
