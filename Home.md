@@ -13,6 +13,7 @@ The following paper explains the rationale behind the tool and introduces some o
 * [Install Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)
 * [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ/)
 * [Credits](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Credits/)
+* Follow http://twitter.com/dmitools for updates on DMI-TCAT
 
 ## Screenshots
 ![Analysis interface of DMI-TCAT](https://files.digitalmethods.net/dmi-tcat_files/dmi-tcat-interface.png)
