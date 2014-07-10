@@ -2,7 +2,7 @@ While DMI-TCAT's web interface is easy to use for non-technical people, installi
 
 ### Get the code
 
-Clone the GIT repository into your web directory: `git clone git@github.com:digitalmethodsinitiative/dmi-tcat.git` or download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
+Clone the GIT repository into your web directory: `git clone https://github.com/digitalmethodsinitiative/dmi-tcat.git` or download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
 
 ### Prerequisites
 
