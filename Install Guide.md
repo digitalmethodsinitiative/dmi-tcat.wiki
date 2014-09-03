@@ -16,7 +16,7 @@ While capturing Twitter data from the streaming API does not need a lot of resou
  * Curl module
  * pcntl (make sure that pcntl is not disabled in your php.ini)
  * posix
-* MySQL
+* MySQL (>= 5.6 if you would like to be able to search on GEO bounding polygon)
 * Functioning sendmail binary for mail reports
 
 ### Database setup
