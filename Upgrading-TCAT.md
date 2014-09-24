@@ -1,6 +1,6 @@
 Every now and then TCAT receives important upgrades or bugfixes. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
 
-# Short version:
+## Short version
 * disable controller.php in your crontab
 * kill all dmitcat processes (i.e. controller.php, dmitcat_*)
 * remove all files in the proc directory
@@ -8,9 +8,9 @@ Every now and then TCAT receives important upgrades or bugfixes. It is recommend
 * optionally run common/upgrade.php (see the upgrade section below)
 * re-enable controller.php in your crontab
 
-# Long version:
+## Long version:
 
-## Remove controller.php from your system crontab
+### Remove controller.php from your system crontab
 
 On your command line, type `crontab -e` to edit the crontab. Make sure you edit the crontab as the user for which you made dmi-tcat/logs, dmi-tcat/proc and dmi-tcat/analysis/cache writeable.
 
@@ -18,7 +18,7 @@ Prepend your crontab line with the comment symbol (#) during the upgrade. E.g.: 
 
 Make sure to save your changes.
 
-## Kill all running dmitcat processes
+### Kill all running dmitcat processes
 
 You need to make sure TCAT is not running. Either reboot your server, or kill the processes manually.
 For manual killing, log in to your server or console, then find all the processes related to TCAT and kill them one-by-one. For example:
@@ -35,7 +35,7 @@ $ kill 32655
 ```
 _( the number in the column after john specifies the process ID you will need to kill )_
 
-## Completely remove all files in the proc/ directory
+### Completely remove all files in the proc/ directory
 
 Log into your console or server, then head to the installation directory of tcat and execute:
 
@@ -51,7 +51,7 @@ Log into your console or server, then head to the installation directory of tcat
 $ git pull
 ```
 
-## _(OPTIONAL)_ Upgrade your database using the upgrade script
+### _(OPTIONAL)_ Upgrade your database using the upgrade script
 
 See
 
@@ -59,7 +59,7 @@ See
 
 We are ready to bring TCAT back online. Remove the comment symbol (#) you've added in an earlier step so that controller.php will start again automatically.
 
-## Inspect the contents of controller.log
+### Inspect the contents of controller.log
 
 The root folder of your TCAT installation contains a folder called logs with all the logfiles. After a succesful upgrade, controller.log should look something like this:
 
@@ -73,7 +73,7 @@ The root folder of your TCAT installation contains a folder called logs with all
 
 If you get warning messages and TCAT is not capturing new tweets, please copy the error messages from controller.log and all recent messages from track.error.log, follow.error.log and/or onepercent.error.log when you file an issue here on Github.
 
-# Upgrading database tables
+## Upgrading database tables
 
 New releases of TCAT may involve significant changes in the database architecture. Generally, these apply only to new tables. We do _not_ apply such changes automatically, because if you have huge data sets they might take a very long time to complete. Please read the release announcements for specifics.
 
