@@ -53,9 +53,9 @@ $ git pull
 
 ### _(OPTIONAL)_ Upgrade your database using the upgrade script
 
-See the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
+See the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below.
 
-## Re-enable controller.php in your system crontab
+### Re-enable controller.php in your system crontab
 
 We are ready to bring TCAT back online. Remove the comment symbol (#) you've added in an earlier step so that controller.php will start again automatically.
 
