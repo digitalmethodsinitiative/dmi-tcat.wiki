@@ -5,7 +5,7 @@ Every now and then TCAT receives important upgrades or bugfixes. It is recommend
 * kill all dmitcat processes (i.e. controller.php, dmitcat_*)
 * remove all files in the proc directory
 * pull the latest code
-* optionally run common/upgrade.php (see the upgrade section below)
+* optionally run common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
 * re-enable controller.php in your crontab
 
 ## Long version
@@ -53,7 +53,7 @@ $ git pull
 
 ### _(OPTIONAL)_ Upgrade your database using the upgrade script
 
-See
+See the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
 
 ## Re-enable controller.php in your system crontab
 
