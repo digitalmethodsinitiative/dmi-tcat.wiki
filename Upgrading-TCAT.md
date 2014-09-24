@@ -43,9 +43,9 @@ Log into your console or server, then head to the installation directory of tcat
 $ rm -f proc/*
 ```
 
-## Do a git pull to get the latest version of the source code
+### git pull
 
-Log into your console or server, then head to the installation directory of tcat and execute:
+Now its time to retrieve the latest version of DMI-TCAT. Log into your console or server, then head to the installation directory of dmi-tcat and execute:
 
 ```bash
 $ git pull
