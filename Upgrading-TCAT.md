@@ -10,7 +10,7 @@ Every now and then TCAT receives important upgrades or bugfixes. It is recommend
 
 ## Long version
 
-### Remove controller.php from your system crontab
+### Disable controller.php in your system's crontab
 
 On your command line, type `crontab -e` to edit the crontab. Make sure you edit the crontab as the user for which you made dmi-tcat/logs, dmi-tcat/proc and dmi-tcat/analysis/cache writeable.
 
@@ -35,7 +35,7 @@ $ kill 32655
 ```
 _( the number in the column after john specifies the process ID you will need to kill )_
 
-### Completely remove all files in the proc/ directory
+### Remove all files in the proc/ directory
 
 Log into your console or server, then head to the installation directory of tcat and execute:
 
@@ -43,7 +43,7 @@ Log into your console or server, then head to the installation directory of tcat
 $ rm -f proc/*
 ```
 
-### git pull
+### Pull the latest code
 
 Now its time to retrieve the latest version of DMI-TCAT. Log into your console or server, then head to the installation directory of dmi-tcat and execute:
 
