@@ -51,7 +51,7 @@ Now its time to retrieve the latest version of DMI-TCAT. Log into your console o
 $ git pull
 ```
 
-### _(OPTIONAL)_ Upgrade your database using the upgrade script
+### Upgrade your database using the upgrade script _(OPTIONAL)_
 
 See the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below.
 
