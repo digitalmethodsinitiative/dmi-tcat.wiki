@@ -8,7 +8,7 @@ Every now and then TCAT receives important upgrades or bugfixes. It is recommend
 * optionally run common/upgrade.php (see the upgrade section below)
 * re-enable controller.php in your crontab
 
-## Long version:
+## Long version
 
 ### Remove controller.php from your system crontab
 
