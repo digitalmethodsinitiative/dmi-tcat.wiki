@@ -154,7 +154,7 @@ If it is not working (yet), __remove your geobin while fixing the issue__, becau
 In order to do polygonal searches on geobins through the analysis panel, you will need a MySQL server which supports these queries. Only MySQL server &gt;= 5.6.1 supports these queries.
 
 You can start tracking GEO located Tweets if you have defined 'track' in your CAPTUREROLES in config.php (which is the default setting).
-Head to the admin panel of TCAT, create a new bin with type 'geo track'. You should see a form with an option to define one or more 'bounding boxes'. These boxes are squares on the world map signifying the areas and locations you would wish to track Tweets from. Please read the instructions below that form for more details.
+Head to the admin panel of TCAT, create a new bin with type 'geo track'. You should see a form with an option to define one or more 'bounding boxes'. These boxes are quadrilaterals on the world map signifying the areas and locations you would wish to track Tweets from. Please read the instructions below that form for more details.
 
 ### <a name="commonproblems"></a>Common problems
 
