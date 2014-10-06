@@ -133,6 +133,29 @@ If you are an administrator on a Linux distribution, rotating your log files aut
 
 Please make sure the paths are correct, and make sure that www-data www-data is replaced by the correct user and group owner of the logs directory.
 
+### Capturing GEO-located Tweets using TCAT
+
+To track Tweets by locations with TCAT, there are some additional requirements.
+Download the following package, either through your OS' packaging system, or directly from their website:
+
+[Geos](http://trac.osgeo.org/geos/ "Geos") _with_ the build option to create a PHP module (--enable-php). Your OS package may not have selected this build option by default, in which case you will need to build GEOS from source yourself.
+
+If you've build the package from source, you must edit your php.ini and add a new line:
+
+    extension=geos.so
+
+After you have installed GEOS, restart your webserver and you should've met the requirements.
+You should see the following line appear in logs/track.error.log after the tracking process has started:
+
+    geoPHP library is fully functional
+
+If it is not working (yet), __remove your geobin while fixing the issue__, because TCAT will refuse to track any Tweets otherwise.
+
+In order to do polygonal searches on geobins through the analysis panel, you will need a MySQL server which supports these queries. Only MySQL server &gt;= 5.6.1 supports these queries.
+
+You can start tracking GEO located Tweets if you have defined 'track' in your CAPTUREROLES in config.php (which is the default setting).
+Head to the admin panel of TCAT, create a new bin with type 'geo track'. You should see a form with an option to define one or more 'bounding boxes'. These boxes are squares on the world map signifying the areas and locations you would wish to track Tweets from. Please read the instructions below that form for more details.
+
 ### <a name="commonproblems"></a>Common problems
 
 If a normal connection to Twitter cannot be established, our application will display the server response in the log file. Please study it carefully because it will hint to a solution.
