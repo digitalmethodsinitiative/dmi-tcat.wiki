@@ -7,6 +7,7 @@ We attempt to lower the barrier of entry to Twitter research by providing a free
 Our tool connects to Twitter using the [tmhOAuth](https://github.com/themattharris/tmhOAuth) library to retrieve tweets via both the streaming API and the REST API.
 * you can capture a [one percent random sample](https://dev.twitter.com/docs/api/1.1/get/statuses/sample) of all tweets passing through Twitter. 
 * you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets containing specific keywords in real-time. 
+* you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets from specific [locations](https://dev.twitter.com/streaming/overview/request-parameters#locations) in real-time. 
 * You can [follow tweets](https://dev.twitter.com/docs/streaming-apis/parameters#follow) from a specified set of up to 5000 users
 * you can [search for tweets](https://dev.twitter.com/docs/api/1.1/get/search/tweets) up to about a week old. (Keep in mind that the REST API explicitly [omits](https://dev.twitter.com/docs/using-search) an unknown percentage of tweets).
 * you can get the last 3200 tweets for each user in a set
@@ -40,6 +41,17 @@ Example bin: [1304933132,1286333395,856010760,381660841,381453862,224572743]
 #### One percent sample
 
 Returns a small random sample of all public statuses. The Tweets returned by the default access level are the same, so if two different clients connect to this endpoint, they will see the same Tweets.
+
+#### Location track
+
+DMI-TCAT allows you to track Tweets from one or multiple areas in the world. As specified by the [documentation](https://dev.twitter.com/streaming/overview/request-parameters#locations), the query has a strict format:
+
+* Each bounding box should be specified as a longitude and latitude pair, starting with the southwest corner of the bounding box. After the southwest corner comes the northeast corner. This makes four coordinates per area (sw lng, sw lat, ne lng, ne lat). Every coordinate is separated by a comma.
+* Track multiple areas by adding another set of four coordinates. Keep adding commas to your query. No other delimiters are required.
+* Tweets will be stored in a particular bin if its coordinates are contained in at least one of the areas you specified for that bin.
+* Twitter does not just return the Tweets with explicit GEO coordinates. If a user has set 'use my location' in his or her preferences, Twitter may also decide to use IP addresses or other measures to determine the location. The third option is for a user to attach a Tweet to a specific place. If such a place is within the bounding boxes which you defined, it will be stored.
+
+You can track a maximum of 25 geoboxes at the same time (for all query bins combined) and the total volume of all your queries should never exceed 1% of global Twitter volume (at any specific moment in time). 
 
 #### Search
 
