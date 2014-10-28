@@ -87,9 +87,14 @@ We have an experimental script to import data from Gnip. If you would like to us
 
 DMI-TCAT enables the flexible constitution of a subsample. After selecting a dataset, as defined by a query bin, different techniques to filter the dataset are available. By sub-selecting from the dataset, you can zoom in on a specific time period or on tweets matching certain criteria. You can choose to:
 * include only those tweets matching a particular phrase such as a word, hashtag or mention
+ * by default DMI-TCAT searches for words as parts of string (i.e. global will match globally too)
+ * DMI-TCAT also has a bracket notation to specify exact matches. E.g. if you are looking for the term 'global'  and you don't want TCAT to also return hits for the word 'globally' you need to enter your query as follows: `[ global ]`. This will return tweets which first have a space, then global, then another space. If you want all tweets which contain a word staring with 'global', you can use `[global ]`. If you want all tweets with words ending in 'ly', you can use `[ ly]`. 
 * exclude tweets matching a specific phrase
+ * E.g, to exclude retweets you can using the bracket notation in the exclude field: `[RT @] OR [RT: @]`
 * focus on tweets by particular users or tweets mentioning a specific (part of a) URL. 
 All input fields accept multiple phrases or keywords to specify (AND) or expand (OR) the selection via Boolean queries. After updating the overview, a summary of the selection is generated.
+* Get tweets which were sent from a specific geographic area.
+ * you can use polygon drawing on google maps to get the coordinates: http://www.birdtheme.org/useful/v3tool.html > polygon > copy the part in 'live code presentation' between the tags > put in right format (remove ',0.0', replace commas by spaces, replace line breaks by commas)
 
 ### What kind of analyses can i do?
 * Tweet statistics and activity metrics include overall activity metrics, frequency lists of hashtags, mentions, URLs, hosts, etcetera. All these statistics can be calculated per hour, day, week, month, year or for a custom interval.
