@@ -86,14 +86,14 @@ We have an experimental script to import data from Gnip. If you would like to us
 ### Data selection?
 
 DMI-TCAT enables the flexible constitution of a subsample. After selecting a dataset, as defined by a query bin, different techniques to filter the dataset are available. By sub-selecting from the dataset, you can zoom in on a specific time period or on tweets matching certain criteria. You can choose to:
-1. include only those tweets matching a particular phrase such as a word, hashtag or mention
+* include only those tweets matching a particular phrase such as a word, hashtag or mention
  * by default DMI-TCAT searches for words as parts of string (i.e. the search 'global' will match 'globally' too)
  * DMI-TCAT has a bracket notation to specify exact searches. E.g. if you are looking for the term 'global'  and you don't want TCAT to also return hits for the word 'globally' you need to enter your query as follows: `[ global ]`. This will return tweets which first have a space, then global, then another space. If you want all tweets which contain a word starting with 'global', you can use `[ global]`. If you want all tweets with words ending in 'ly', you can use `[ly ]`. 
-2. exclude tweets matching a specific phrase
+* exclude tweets matching a specific phrase
  * E.g, to exclude retweets you can using the bracket notation in the exclude field: `[RT @] OR [RT: @]`
-3. focus on tweets by particular users or tweets mentioning a specific (part of a) URL. 
-4. focus on tweet sent by a particular user client (e.g. 'tweetdeck')
-5. Get tweets which were sent from a specific geographic area.
+* focus on tweets by particular users or tweets mentioning a specific (part of a) URL. 
+* focus on tweet sent by a particular user client (e.g. 'tweetdeck')
+* Get tweets which were sent from a specific geographic area.
  * you can use polygon drawing on google maps to get the coordinates: http://www.birdtheme.org/useful/v3tool.html > polygon > copy the part in 'live code presentation' between the tags > put in right format (remove ',0.0', replace commas by spaces, replace line breaks by commas)
 All input fields accept multiple phrases or keywords to specify (AND) or expand (OR) the selection via Boolean queries. After updating the overview, a summary of the selection is generated.
 
