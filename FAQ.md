@@ -92,6 +92,7 @@ DMI-TCAT enables the flexible constitution of a subsample. After selecting a dat
 * exclude tweets matching a specific phrase
  * E.g, to exclude retweets you can using the bracket notation in the exclude field: `[RT @] OR [RT: @]`
 * focus on tweets by particular users or tweets mentioning a specific (part of a) URL. 
+* focus on tweet sent by a particular user client (e.g. 'tweetdeck')
 * Get tweets which were sent from a specific geographic area.
  * you can use polygon drawing on google maps to get the coordinates: http://www.birdtheme.org/useful/v3tool.html > polygon > copy the part in 'live code presentation' between the tags > put in right format (remove ',0.0', replace commas by spaces, replace line breaks by commas)
 All input fields accept multiple phrases or keywords to specify (AND) or expand (OR) the selection via Boolean queries. After updating the overview, a summary of the selection is generated.
