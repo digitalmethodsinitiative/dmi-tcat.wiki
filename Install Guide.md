@@ -57,32 +57,6 @@ Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) 
     sudo chown differentuser dmi-tcat/logs
     sudo chown differentuser dmi-tcat/proc
 
-### Create your first query bin
-
-You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER in config.php is not empty and htaccess not yet set up - to test, clear ADMIN_USER). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
-
-Before going to the next step, make sure that you created at least one query bin.
-
-### Test the capturing scripts
-
-Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php dmitcat_track.php`, `php dmitcat_follow.php`, or `php dmitcat_onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
-
-Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
-
-Refer to the list of [common problems](#commonproblems) if you notice any error messages.
-
-### Install crontab
-
-DMI-TCAT uses a crontab to regularly check whether your capturing script is still inserting data; controller.php will check each minute whether the capture scripts are still up and running.
-
-Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user (-u username) for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable (for example: www-data).
-
-Add the following line at the end of the file.
-
-`* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
-
-Make sure /var/www/dmi-tcat reflects your install location
-
 ### Authentication and access
 
 Note that the query manager is accessible via the Web and that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefore strongly recommend that you restrict who can access your DMI-TCAT's capture and analysis interfaces. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
@@ -112,6 +86,32 @@ Here is an example apache config to go along with it:
     </Directory>
 
 Don't forget to restart your web server, e.g.: `sudo service apache2 graceful`
+
+### Create your first query bin
+
+You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER in config.php is not empty and htaccess not yet set up - to test, clear ADMIN_USER). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
+
+Before going to the next step, make sure that you created at least one query bin.
+
+### Test the capturing scripts
+
+Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php dmitcat_track.php`, `php dmitcat_follow.php`, or `php dmitcat_onepercent.php`, depending on what you defined in CAPTUREROLES. If no errors are returned, press `ctrl-c` and run `php controller.php`. 
+
+Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
+
+Refer to the list of [common problems](#commonproblems) if you notice any error messages.
+
+### Install crontab
+
+DMI-TCAT uses a crontab to regularly check whether your capturing script is still inserting data; controller.php will check each minute whether the capture scripts are still up and running.
+
+Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user (-u username) for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable (for example: www-data).
+
+Add the following line at the end of the file.
+
+`* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
+
+Make sure /var/www/dmi-tcat reflects your install location
 
 ### Expand URLs
 
