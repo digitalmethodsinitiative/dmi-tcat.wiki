@@ -41,13 +41,16 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 * Go over the other variables in the script and give them sensible values for your setup (e.g. in some cases, the "PHP_CLI" variable needs to be changed to the location of the PHP binary on your installation).
 
 Create the cache dir for exports and make it writeable for the web server, e.g.:
-`mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;`
+
+   mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;
 
 Create the capture log dir and set the appropriate permissions:
-`mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs;` 
+
+   mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs;
 
 Create the proc dir and set the appropriate permissions:
-`mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc;`
+
+   mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc;
 
 Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) as a different user than the one you are currently logged in as, you'll have to change write permissions for the logs and proc dir. E.g.:
 
