@@ -21,7 +21,7 @@ While capturing Twitter data from the streaming API does not need a lot of resou
 
 ### Database setup
 
-Create a MySQL database and a database user to access it. E.g. `CREATE DATABASE IF NOT EXISTS twittercapture DEFAULT CHARACTER SET utf8mb4`
+Create a MySQL database and a database user to access it. E.g. `CREATE DATABASE IF NOT EXISTS twittercapture DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_unicode_ci;`
 
 The database user will need the following privileges on the database: `CREATE, DROP, LOCK TABLES, ALTER, DELETE, INDEX, INSERT, SELECT,UPDATE,CREATE TEMPORARY TABLES`
 
