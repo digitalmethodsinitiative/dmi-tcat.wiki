@@ -77,7 +77,7 @@ DMI-TCAT uses a crontab to regularly check whether your capturing script is stil
 
 Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user (-u username) for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable (for example: www-data).
 
-Add the following line add the end of the file.
+Add the following line at the end of the file.
 
 `* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
 
