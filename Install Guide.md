@@ -42,15 +42,15 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
 
 Create the cache dir for exports and make it writeable for the web server, e.g.:
 
-    mkdir dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache; chown www dmi-tcat/analysis/cache;
+    mkdir dmi-tcat/analysis/cache; chown www-data dmi-tcat/analysis/cache; chmod 755 dmi-tcat/analysis/cache;
 
 Create the capture log dir and set the appropriate permissions:
 
-    mkdir dmi-tcat/logs; chmod 755 dmi-tcat/logs;
+    mkdir dmi-tcat/logs; chown www-data dmi-tcat/logs; chmod 755 dmi-tcat/logs;
 
 Create the proc dir and set the appropriate permissions:
 
-    mkdir dmi-tcat/proc; chmod 755 dmi-tcat/proc;
+    mkdir dmi-tcat/proc; chown www-data dmi-tcat/proc; chmod 755 dmi-tcat/proc;
 
 Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) as a different user than the one you are currently logged in as, you'll have to change write permissions for the logs and proc dir. E.g.:
 
@@ -75,7 +75,7 @@ Refer to the list of [common problems](#commonproblems) if you notice any error 
 
 DMI-TCAT uses a crontab to regularly check whether your capturing script is still inserting data; controller.php will check each minute whether the capture scripts are still up and running.
 
-Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable.
+Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab as the user (-u username) for which you made `dmi-tcat/logs`, `dmi-tcat/proc` and `dmi-tcat/analysis/cache` writeable (for example: www-data).
 
 Add the following line add the end of the file.
 
