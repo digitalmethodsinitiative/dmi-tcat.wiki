@@ -80,6 +80,7 @@ Use the command `crontab -e` to edit the crontab. Make sure you edit the crontab
 Add the following line add the end of the file.
 
 `* * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
+
 Make sure /var/www/dmi-tcat reflects your install location
 
 ### Authentication and access
