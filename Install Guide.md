@@ -144,8 +144,7 @@ Download the following package, either through your OS' packaging system, or dir
 
 [Geos](http://trac.osgeo.org/geos/ "Geos") _with_ the build option to create a PHP module (--enable-php). Your OS package may not have selected this build option by default, in which case you will need to build GEOS from source yourself.
 
-(For Debian users, the desired package is now available in Jessie and is called: php5-geos.
- You can isntall mysql-5.6 from the experimental repository in Jessie.)
+(For Debian users, the desired package is now available in Jessie and is called: php5-geos.)
 
 If you've build the package from source, you must edit your php.ini and add a new line:
 
