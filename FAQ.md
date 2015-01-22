@@ -63,6 +63,13 @@ When all is set up, you can run the script as follows: `cd capture/search; php s
 
 You can search a maximum number of 10 keywords at a time. If you have more than 10 keywords, just run the script multiple times with new keywords.
 
+### User timelines
+
+* Open an ssh connection to the server and open a console in [screen](http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/).
+* Make sure that in your `config.php` you have some extra Twitter API keys defined [here](https://github.com/digitalmethodsinitiative/dmi-tcat/blob/master/config.php.example#L69) (add them [in this format](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/29#issuecomment-46219003)). You can only do a limited amount of requests with one key. If you specify multiple keys, the script will take the next key when the former reached its limit. (4 additional keys seems to work fine).
+* Then, edit `/var/www/dmi-tcat/capture/user/timeline.php` and add the full list of user ids or user names to the array `$user_ids` (e.g. `$user_ids = array(517355521,587438083,332263886);`. Make sure to also specify a bin_name (e.g. `$bin_name = "buethastum";`). Then just save and close that file. 
+* Run the script: `cd /var/www/dmi-tcat/capture/user/; php timeline.php` and wait until it finishes.
+
 ### Import
 
 We currently provide two ways to import externally retrieved data into DMI-TCAT.
