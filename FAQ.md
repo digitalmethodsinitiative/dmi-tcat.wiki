@@ -10,7 +10,7 @@ Our tool connects to Twitter using the [tmhOAuth](https://github.com/themattharr
 * you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets from specific [locations](https://dev.twitter.com/streaming/overview/request-parameters#locations) in real-time. 
 * You can [follow tweets](https://dev.twitter.com/docs/streaming-apis/parameters#follow) from a specified set of up to 5000 users
 * you can [search for tweets](https://dev.twitter.com/docs/api/1.1/get/search/tweets) up to about a week old. (Keep in mind that the REST API explicitly [omits](https://dev.twitter.com/docs/using-search) an unknown percentage of tweets).
-* you can get the last 3200 tweets for each user in a set
+* you can get the [last 3200 tweets for each user](https://dev.twitter.com/rest/reference/get/statuses/user_timeline) in a set
 * You can reconstruct a dataset from a list of ids and can export such a list as well. Along the same line, we provide import scripts for [yourTwapperKeeper](https://github.com/540co/yourTwapperKeeper) databases or a set of Twitter JSON files captured by other means (e.g. [streamR](http://cran.r-project.org/web/packages/streamR/)). 
 
 ### What is a query bin and how can I formulate queries?
@@ -64,6 +64,8 @@ When all is set up, you can run the script as follows: `cd capture/search; php s
 You can search a maximum number of 10 keywords at a time. If you have more than 10 keywords, just run the script multiple times with new keywords.
 
 ### User timelines
+
+You can retrieve the latest 3200 tweets for a (set of) user(s) via [Twitter's REST API](https://dev.twitter.com/rest/reference/get/statuses/user_timeline).
 
 * Open an ssh connection to the server and open a console in [screen](http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/).
 * Make sure that in your `config.php` you have some extra Twitter API keys defined [here](https://github.com/digitalmethodsinitiative/dmi-tcat/blob/master/config.php.example#L69) (add them [in this format](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/29#issuecomment-46219003)). You can only do a limited amount of requests with one key. If you specify multiple keys, the script will take the next key when the former reached its limit. (4 additional keys seems to work fine).
