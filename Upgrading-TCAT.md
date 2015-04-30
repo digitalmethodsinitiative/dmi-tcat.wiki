@@ -1,9 +1,9 @@
-Every now and then TCAT receives important upgrades or bugfixes. We distinguish regular feature upgrades from critical upgrades and important bugfixes. The administration panel will inform you whenever updates are available. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
+Every now and then TCAT receives important upgrades or bug fixes. We distinguish regular feature upgrades from critical upgrades and important bug fixes. The administration panel will inform you whenever updates are available. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
 
 ## Short version
 * log in to your server
 * disable controller.php in your crontab
-* kill all dmitcat processes (i.e. controller.php, dmitcat_*)
+* kill all dmi-tcat processes (i.e. controller.php, dmitcat_*)
 * remove all files in the proc directory
 * pull the latest code
 * run common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
@@ -19,7 +19,7 @@ Prepend your crontab line with the comment symbol (#) during the upgrade. E.g.: 
 
 Make sure to save your changes.
 
-### Kill all running dmitcat processes
+### Kill all running dmi-tcat processes
 
 You need to make sure TCAT is not running. Either reboot your server, or kill the processes manually.
 For manual killing, log in to your server or console, then find all the processes related to TCAT and kill them one-by-one. For example:
@@ -46,7 +46,7 @@ $ rm -f proc/*
 
 ### Pull the latest code
 
-Now its time to retrieve the latest version of DMI-TCAT. Log into your console or server, then head to the installation directory of dmi-tcat and execute:
+Now it's time to retrieve the latest version of DMI-TCAT. Log into your console or server, then head to the installation directory of dmi-tcat and execute:
 
 ```bash
 $ git pull
@@ -62,7 +62,7 @@ We are ready to bring TCAT back online. Remove the comment symbol (#) you've add
 
 ### Inspect the contents of controller.log
 
-The root folder of your TCAT installation contains a folder called logs with all the logfiles. After a succesful upgrade, controller.log should look something like this:
+The root folder of your TCAT installation contains a folder called logs with all the logfiles. After a successful upgrade, controller.log should look something like this:
 
 ```
 2014-09-24 15:08:00 script track was not running - starting
@@ -72,7 +72,7 @@ The root folder of your TCAT installation contains a folder called logs with all
 2014-09-24 15:12:09 script track is running with pid [32638] and has been idle for 18 seconds
 ```
 
-If you get warning messages and TCAT is not capturing new tweets, please copy the error messages from controller.log and all recent messages from track.error.log, follow.error.log and/or onepercent.error.log when you file an issue here on Github.
+If you get warning messages and TCAT is not capturing new tweets, you can file an issue here on Github. Please copy the error messages from controller.log and all recent messages from track.error.log, follow.error.log and/or onepercent.error.log.
 
 ## Upgrading database tables
 
@@ -89,7 +89,7 @@ $ php upgrade.php
 
 This script is interactive. Trivial upgrades are executed automatically, but for any steps that _may_ take a long time to complete, a warning message is issued and you are asked a yes/no/all question whether to execute it. You will be presented a short message with the explanation of the upgrade and its complexity: substantial, or expensive.
 
-A crude estimate is that non-expensive updates on a reasonably fast machine _and_ on a bin with less than 100.000 tweets should finish within several minutes. Expensive updates for bins under 30.000 tweets should take a similar ammount of time.
+A crude estimate is that non-expensive updates on a reasonably fast machine _and_ on a bin with less than 100.000 tweets should finish within several minutes. Expensive updates for bins under 30.000 tweets should take a similar amount of time.
 
 If you are executing expensive updates on a very big database (with millions of tweets), be prepared for it to take multiple hours (or even days!) at least. During this update your capture will remain interrupted.
 
@@ -97,7 +97,7 @@ The upgrade.php script can be safely run multiple times. It will only consider b
 
 **Command-line options for upgrade.php**
 
-If you are confident you know what your are doing, you can instruct upgrade.php to execute certain steps, or all steps automatically. This allows you to run upgrade.php from cron and keep your database up-to-date without user interaction. Remember: executing the script while a track process is running is strongly disadvised, as a deadlock situation is likely to occur. You probably need to do some additional scripting yourself.
+If you are confident you know what your are doing, you can instruct upgrade.php to execute certain steps, or all steps automatically. This allows you to run upgrade.php from cron and keep your database up-to-date without user interaction. Remember: executing the script while a track process is running is strongly discouraged, as a deadlock situation is likely to occur. You probably need to do some additional scripting yourself.
 
 That said, these are the additional command-line options to upgrade.php
 
