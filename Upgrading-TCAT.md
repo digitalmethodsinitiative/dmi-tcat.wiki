@@ -118,7 +118,7 @@ When you must upgrade a large bin with minimal downtime, you could follow this p
 * run common/upgrade.php once and execute all non-expensive upgrades
 * start TCAT again
 * temporarily disable your big bin via the administration panel
-* run common/upgrade.php bigbinname     (this time _without_ stopping TCAT!)
+* run: php common/upgrade.php bigbinname (this time _without_ stopping TCAT!)
 * after the script has finished, re-enable the big bin via the administration panel
 
 Repeating the last three steps bin by bin allows you to upgrade a server with large datasets.
