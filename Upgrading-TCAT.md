@@ -103,10 +103,10 @@ That said, these are the additional command-line options to upgrade.php
 
 ```
 --non-interactive        ( run tcat without asking the user any questions )
---au0                    ( auto-upgrade everything with level trivial; this is the default )
---au1                    ( auto-upgrade everything with level substantial )
---au2                    ( auto-upgrade everything with level expensive )
-binname                  ( execute updates to this bin, ignoring others; specify a single bin only )
+--au0                    ( auto-upgrade everything upto level trivial; this is the default )
+--au1                    ( auto-upgrade everything upto level substantial )
+--au2                    ( auto-upgrade everything upto level expensive )
+binname                  ( restrict updates to this bin, ignoring others; specify a single bin only )
 ```
 
 
