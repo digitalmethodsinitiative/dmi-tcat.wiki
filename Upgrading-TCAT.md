@@ -84,10 +84,13 @@ The general procedure to keep your database architecture up-to-date is very simp
 
 ```bash
 $ cd common/
+$ screen
 $ php upgrade.php
 ```
 
-This script is interactive. Trivial upgrades are executed automatically, but for any steps that _may_ take a long time to complete, a warning message is issued and you are asked a yes/no/all question whether to execute it. You will be presented a short message with the explanation of the upgrade and its complexity: substantial, or expensive.
+The screen command ensures the upgrade process will not be interrupted when your ssh session is terminated (use screen -r to restore your screen in that event).
+
+The upgrade.php script is interactive. Trivial upgrades are executed automatically, but for any steps that _may_ take a long time to complete, a warning message is issued and you are asked a yes/no/all question whether to execute it. You will be presented a short message with the explanation of the upgrade and its complexity: substantial, or expensive.
 
 A crude estimate is that non-expensive updates on a reasonably fast machine _and_ on a bin with less than 100.000 tweets should finish within several minutes. Expensive updates for bins under 30.000 tweets should take a similar amount of time.
 
@@ -97,7 +100,7 @@ The upgrade.php script can be safely run multiple times. It will only consider b
 
 **Command-line options for upgrade.php**
 
-If you are confident you know what your are doing, you can instruct upgrade.php to execute certain steps, or all steps automatically. This allows you to run upgrade.php from cron and keep your database up-to-date without user interaction. Remember: executing the script while a track process is running is strongly discouraged, as a deadlock situation is likely to occur. You probably need to do some additional scripting yourself.
+If you are confident you know what your are doing, you can instruct upgrade.php to execute certain steps, or all steps automatically. This allows you to run upgrade.php from cron and keep your database up-to-date without user interaction. Remember: executing the script while a track process on a bin is running is strongly discouraged, as a deadlock situation is likely to occur.
 
 That said, these are the additional command-line options to upgrade.php
 
@@ -109,4 +112,14 @@ That said, these are the additional command-line options to upgrade.php
 binname                  ( restrict updates to this bin, ignoring others; specify a single bin only )
 ```
 
+When you must upgrade a large bin with minimal downtime, you could follow this procedure:
+
+* stop TCAT
+* run common/upgrade.php once and execute all non-expensive upgrades
+* start TCAT again
+* temporarily disable your big bin via the administration panel
+* run common/upgrade.php bigbinname     (this time _without_ stopping TCAT!)
+* after the script has finished, re-enable the big bin via the administration panel
+
+Repeating the last three steps bin by bin allows you to upgrade a server with large datasets.
 
