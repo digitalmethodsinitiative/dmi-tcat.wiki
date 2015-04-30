@@ -112,6 +112,8 @@ That said, these are the additional command-line options to upgrade.php
 binname                  ( restrict updates to this bin, ignoring others; specify a single bin only )
 ```
 
+**Handling upgrades to very big datasets**
+
 When you must upgrade a large bin with minimal downtime, you could follow this procedure:
 
 * stop TCAT
