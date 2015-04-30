@@ -1,11 +1,12 @@
-Every now and then TCAT receives important upgrades or bugfixes. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
+Every now and then TCAT receives important upgrades or bugfixes. We distinguish regular feature upgrades from critical upgrades and important bugfixes. The administration panel will inform you whenever updates are available. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
 
 ## Short version
+* log in to your server using SSH
 * disable controller.php in your crontab
 * kill all dmitcat processes (i.e. controller.php, dmitcat_*)
 * remove all files in the proc directory
 * pull the latest code
-* _optionally_ run common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
+* run common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
 * re-enable controller.php in your crontab
 
 ## Long version
@@ -86,10 +87,10 @@ $ cd common/
 $ php upgrade.php
 ```
 
-*WARNING* This script will take a very long time to complete if you have a big dataset (and even days if you have a huge dataset). You might want to run it in a screen by issuing the command `screen` before running any other commands. This will make sure the process keeps running in the background when the connection to your server gets lost.
+This script is interactive. Trivial upgrades are executed automatically, but for any steps that *MAY* take a long time to complete, a warning message is issued and you are asked a yes/no/all question whether to execute it. You will be presented a short message with the explanation of the upgrade and its complexity: substantial, or expensive.
 
-If you run `php upgrade.php` without arguments, all bins will be upgraded. You can also specify a single bin name as an argument; when invoked like that, it will restrict all upgrade operations to a single bin.
+A crude estimate is that non-expensive updates on a reasonably fast machine _and_ on a bin with less than 100.000 tweets should finish withing several minutes. Expensive updates for bins under 30.000 tweets should take a similar ammount of time.
 
-You should receive feedback about the upgrade process in your terminal and once the upgrade is finished, you can re-enable controller.php back in cron.
+If you are executing expensive updates on a very big database (with millions of tweets), be prepared for it to take multiple hours (or even days!) at least. During this update your capture will remain interrupted.
 
 The upgrade.php script can be safely run multiple times. It will only consider bins and tables which need updates (and will thus not redo any completed operations).
