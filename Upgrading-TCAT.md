@@ -1,7 +1,7 @@
 Every now and then TCAT receives important upgrades or bugfixes. We distinguish regular feature upgrades from critical upgrades and important bugfixes. The administration panel will inform you whenever updates are available. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
 
 ## Short version
-* log in to your server using SSH
+* log in to your server
 * disable controller.php in your crontab
 * kill all dmitcat processes (i.e. controller.php, dmitcat_*)
 * remove all files in the proc directory
@@ -87,10 +87,26 @@ $ cd common/
 $ php upgrade.php
 ```
 
-This script is interactive. Trivial upgrades are executed automatically, but for any steps that *MAY* take a long time to complete, a warning message is issued and you are asked a yes/no/all question whether to execute it. You will be presented a short message with the explanation of the upgrade and its complexity: substantial, or expensive.
+This script is interactive. Trivial upgrades are executed automatically, but for any steps that _may_ take a long time to complete, a warning message is issued and you are asked a yes/no/all question whether to execute it. You will be presented a short message with the explanation of the upgrade and its complexity: substantial, or expensive.
 
-A crude estimate is that non-expensive updates on a reasonably fast machine _and_ on a bin with less than 100.000 tweets should finish withing several minutes. Expensive updates for bins under 30.000 tweets should take a similar ammount of time.
+A crude estimate is that non-expensive updates on a reasonably fast machine _and_ on a bin with less than 100.000 tweets should finish within several minutes. Expensive updates for bins under 30.000 tweets should take a similar ammount of time.
 
 If you are executing expensive updates on a very big database (with millions of tweets), be prepared for it to take multiple hours (or even days!) at least. During this update your capture will remain interrupted.
 
 The upgrade.php script can be safely run multiple times. It will only consider bins and tables which need updates (and will thus not redo any completed operations).
+
+**Command-line options for upgrade.php**
+
+If you are confident you know what your are doing, you can instruct upgrade.php to execute certain steps, or all steps automatically. This allows you to run upgrade.php from cron and keep your database up-to-date without user interaction. Remember: executing the script while a track process is running is strongly disadvised, as a deadlock situation is likely to occur. You probably need to do some additional scripting yourself.
+
+That said, these are the additional command-line options to upgrade.php
+
+```
+--non-interactive        ( run tcat without asking the user any questions )
+--au0                    ( auto-upgrade everything with level trivial; this is the default )
+--au1                    ( auto-upgrade everything with level substantial )
+--au2                    ( auto-upgrade everything with level expensive )
+binname                  ( execute updates to this bin, ignoring others; specify a single bin only )
+```
+
+
