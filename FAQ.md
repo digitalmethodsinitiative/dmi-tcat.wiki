@@ -112,6 +112,8 @@ All input fields accept multiple phrases or keywords to specify (AND) or expand 
 * Networks exports include mention and reply networks, co-hashtag graph, various bi-partite graphs
 * Experimental modules include the cascade, sentiment analysis, and associational profiler
 
+We also have a [video tutorial](https://www.youtube.com/watch?v=ex97eoorUeo&list=PLKzQwIKtJvv9lwyYxh4708Nqo6YC6-YH4&index=6) that takes you through the various analytical modules.
+
 #### How do I analyze DMI-TCAT's tabular outputs?
 
 When an analysis has finished a link to the resulting CSV or TSV file will be displayed. Such files are text files in which the data columns are separated by a tab (sometimes referred to as '\t') or by a comma. You will have to save the text file to your computer: right-click the link and then click save as. Now you can open the file in a spreadsheet program or [open refine](http://openrefine.org/). To import the text file, have a look at the following guides. Remember that the data is tab ('\t') or comma (,) separated.
