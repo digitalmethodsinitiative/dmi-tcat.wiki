@@ -25,7 +25,7 @@ Then run the install script from the command line and fill in the details from a
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
 
-DMI-TCAT should now be operational and you can [create your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries)
+DMI-TCAT should now be operational and you can start by [creating your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
 
 (a similar script will become available for Ubuntu user shortly)
 
