@@ -1,4 +1,4 @@
-### Automated install (for Debian)
+### Automated install (for Debian - also on Amazon EC2)
 
 If your server is running Debian Linux 8.0 (Jessie) or newer, we recommend using our easy auto-installation script. The script will install all dependencies and make all appropriate configuration changes for you. Otherwise please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
 
