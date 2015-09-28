@@ -21,7 +21,7 @@ You will need a few things before you start the installation script:
 * A desired username and password to access DMI-TCAT's analysis interface.
 * A desired username and password to access DMI-TCAT's capture interface.
 
-Then run the install script from the command line and fill in the details from above:
+Then run the command below (and fill in the details from above when the script asks for it):
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
 
