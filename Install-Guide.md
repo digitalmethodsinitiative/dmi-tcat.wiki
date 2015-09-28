@@ -1,6 +1,6 @@
 ### Automated install (for Debian)
 
-If your server is running Debian Linux 8.0 (jessie), we recommend using our easy auto-installation script. Otherwise please read our manual installation instructions below.
+If your server is running Debian Linux 8.0 (Jessie) or newer, we recommend using our easy auto-installation script. Otherwise please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
 
 Please login to your Linux server and become root (the administrative user). If your root account has its own password, type in the following in the terminal:
 
@@ -10,11 +10,22 @@ Otherwise you will be using sudo, type in:
 
     sudo su
 
-Then run the install script:
+You will need a few things before you start the installation script:
+* The name of your machine
+* The linux user name, password, and group name under which you want to run DMI-TCAT
+* Your MySQL root user name and password
+* A MySQL username and password for the DMI-TCAT database. If the user does not already exist, the installation script will make one for you.
+* If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
+  * From the API Keys page you will need the "API key" and "API secret" 
+  * Create an access token and use the "access token" and "access token secret"
+* A desired username and password to access DMI-TCAT's analysis interface.
+* A desired username and password to access DMI-TCAT's capture interface.
+
+Then run the install script from the command line and fill in the details from above:
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
 
-The final step will be to edit the file /var/www/dmi-tcat/config.php and fill in your Twitter API keys in the appropriate section. DMI-TCAT should now be operational.
+DMI-TCAT should now be operational and you can [create your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries)
 
 (a similar script will become available for Ubuntu user shortly)
 
@@ -109,7 +120,7 @@ Don't forget to restart your web server, e.g.: `sudo service apache2 graceful`
 
 ### Create your first query bin
 
-You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER in config.php is not empty and htaccess not yet set up - to test, clear ADMIN_USER). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](#wiki-what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
+You can manage which tweets are captured through BASE_URL/capture/index.php (please note that you may not be able to access this file if ADMIN_USER in config.php is not empty and htaccess not yet set up - to test, clear ADMIN_USER). Depending on the CAPTURE_ROLES defined in config.php you will be able to 'track' tweets based on a set of keywords, 'follow' users based on a set of user ids, or retrieve a 'one percent' sample from the Twitter API. See [what is a query bin and how can i formulate queries](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries) in the [FAQ](FAQ) for an explanation of the different types of queries you can make.
 
 Before going to the next step, make sure that you created at least one query bin.
 
