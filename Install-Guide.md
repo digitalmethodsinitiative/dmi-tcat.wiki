@@ -1,6 +1,26 @@
-While DMI-TCAT's web interface is easy to use for non-technical people, installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. DMI-TCAT has been tested on both Linux and OSX.
+### Automated install (for Debian)
 
-### Get the code
+If your server is running Debian Linux 8.0 (jessie), we recommend using our easy auto-installation script. Otherwise please read our manual installation instructions below.
+
+Please login to your Linux server and become root (the administrative user). If your root account has its own password, type in the following in the terminal:
+
+    su
+
+Otherwise you will be using sudo, type in:
+
+    sudo su
+
+Then run the install script:
+
+    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
+
+The final step will be to edit the file /var/www/dmi-tcat/config.php and fill in your Twitter API keys in the appropriate section. DMI-TCAT should now be operational.
+
+(a similar script will become available for Ubuntu user shortly)
+
+### Manual installation
+
+While DMI-TCAT's web interface is easy to use for non-technical people, installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. DMI-TCAT has been tested on both Linux and OSX.
 
 Clone the GIT repository into your web directory: `git clone https://github.com/digitalmethodsinitiative/dmi-tcat.git` or download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
 
