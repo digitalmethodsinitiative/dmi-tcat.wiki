@@ -10,7 +10,7 @@ Otherwise you will be using sudo, type in:
 
     sudo su
 
-Then run the command below (and fill in the details from above when the script asks for it):
+Then run the command below:
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
 
