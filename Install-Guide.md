@@ -10,7 +10,11 @@ Otherwise you will be using sudo, type in:
 
     sudo su
 
-You will need a few things before you start the installation script:
+Then run the command below (and fill in the details from above when the script asks for it):
+
+    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
+
+You will be asked to enter a few things before you start the installation script:
 * The name of your machine
 * The linux user name, password, and group name under which you want to run DMI-TCAT
 * Your MySQL root user name and password
@@ -21,11 +25,7 @@ You will need a few things before you start the installation script:
 * A desired username and password to access DMI-TCAT's analysis interface.
 * A desired username and password to access DMI-TCAT's capture interface.
 
-Then run the command below (and fill in the details from above when the script asks for it):
-
-    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
-
-DMI-TCAT should now be operational and you can start by [creating your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
+Once the script finished, DMI-TCAT will be operational and you can start by [creating your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
 
 (a similar script will become available for Ubuntu user shortly)
 
