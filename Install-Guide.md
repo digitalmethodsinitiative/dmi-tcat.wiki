@@ -10,9 +10,13 @@ Otherwise you will be using sudo, type in:
 
     sudo su
 
+Execute the following command to install the prerequisite application curl:
+
+    apt-get update ; apt-get install -y curl
+
 Then run the command below:
 
-    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" | bash
+    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" -o /root/tcat-deploy-debian.sh ; /bin/bash /root/tcat-deploy-debian.sh
 
 You will be asked to enter a few things before you start the installation script:
 * The name of your machine
