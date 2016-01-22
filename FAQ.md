@@ -74,7 +74,7 @@ You can retrieve the latest 3200 tweets for a (set of) user(s) via [Twitter's RE
 
 ### Import
 
-We currently provide two ways to import externally retrieved data into DMI-TCAT.
+We currently provide various ways to import externally retrieved data into DMI-TCAT.
 
 #### yourTwapperKeeper
 
@@ -91,6 +91,14 @@ To import the data, go to `dmi-tcat/import` and edit the file `import-jsondump.p
 #### Gnip
 
 We have an experimental script to import data from Gnip. If you would like to use it, please open a [new issue](https://github.com/digitalmethodsinitiative/dmi-tcat/issues) and we will send it to you.
+
+### How can I migrate data between DMI-TCAT installations?
+
+See the import and export scripts in `dmi-tcat/helpers`.
+
+The export script requires two arguments. The first one is the name of your query bin, the second one is either 'structure' or 'all'. 'all' will export query phrases AND data, 'structure' will export only the queries (e.g. track keywords or user ids). To export data run e.g. `php export.php flowers all`.
+
+The import script requires just one argument; the file location of your export dump, ending with .gz. To import data run e.g. `php import.php flowers.gz2`.
 
 ### Data selection?
 
@@ -134,11 +142,11 @@ DMI-TCAT is written in PHP and organized around a MySQL database positioned betw
 ### What hardware do I need?
 We are currently running DMI-TCAT on a cheap Linux machine with four processor cores, a 512GB SSD, and 32GB of RAM, using the default LAMP stack. At the time of writing, we have captured over 700 million tweets and basic analyses for even the largest query bins – over fifty million tweets in a single dataset – generally complete in under a minute, allowing for iterative approaches to analysis. More complex forms of analysis, such as the creation of mention networks, can take several minutes to complete, however. 
 
-## How can I install DMI-TCAT?
+### How can I install DMI-TCAT?
 
 See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/).
 
-## How can I upgrade DMI-TCAT?
+### How can I upgrade DMI-TCAT?
 
 See our [upgrade guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT).
 
