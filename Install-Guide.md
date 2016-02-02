@@ -23,15 +23,15 @@ Otherwise, for Ubuntu, run the command below:
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-ubuntu.sh" -o /root/tcat-deploy-ubuntu.sh ; /bin/bash /root/tcat-deploy-ubuntu.sh
 
 You will be asked to enter a few things before you start the installation script:
-* The name of your machine
-* The linux user name, password, and group name under which you want to run DMI-TCAT
+* The hostname of your machine
+* The Linux user name, password, and group name under which you want to run DMI-TCAT
 * Your MySQL root user name and password
 * A MySQL username and password for the DMI-TCAT database. If the user does not already exist, the installation script will make one for you.
 * If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
   * From the API Keys page you will need the "API key" and "API secret" 
   * Create an access token and use the "access token" and "access token secret"
-* A desired username and password to access DMI-TCAT's analysis interface.
-* A desired username and password to access DMI-TCAT's capture interface.
+* The desired username and password to access DMI-TCAT's analysis interface.
+* The desired username and password to access DMI-TCAT's capture interface.
 
 Once the script finished, DMI-TCAT will be operational and you can start by [creating your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
 
