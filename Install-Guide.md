@@ -1,6 +1,6 @@
 ### Automated install (for Debian and Ubuntu - also on Amazon EC2)
 
-If your server is running Debian Linux 8.0 (Jessie) or newer, or Ubuntu 14.04 (Trusty) or newer, we recommend using our easy auto-installation script. The script will install all dependencies and make all appropriate configuration changes for you. For other systems, please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
+If your server is running Debian GNU/Linux 8.0 (Jessie) or newer, or Ubuntu 14.04 (Trusty) or newer, we recommend using our easy auto-installation script. The script will install all dependencies and make all appropriate configuration changes for you. For other systems, please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
 
 To start easy installation, please login to your Linux machine and become root (the administrative user). If your root account has its own password, type in the following in the terminal:
 
