@@ -18,7 +18,7 @@ Then, for Debian, run the command below:
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" -o /root/tcat-deploy-debian.sh ; /bin/bash /root/tcat-deploy-debian.sh
 
-Or, for Ubuntu, run the command below:
+Otherwise, for Ubuntu, run the command below:
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-ubuntu.sh" -o /root/tcat-deploy-ubuntu.sh ; /bin/bash /root/tcat-deploy-ubuntu.sh
 
