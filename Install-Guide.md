@@ -1,8 +1,8 @@
-### Automated install (for Debian - also on Amazon EC2)
+### Automated install (for Debian and Ubuntu - also on Amazon EC2)
 
-If your server is running Debian Linux 8.0 (Jessie) or newer, we recommend using our easy auto-installation script. The script will install all dependencies and make all appropriate configuration changes for you. For non-Debian systems, please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
+If your server is running Debian Linux 8.0 (Jessie) or newer, or Ubuntu 14.04 (Trusty) or newer, we recommend using our easy auto-installation script. The script will install all dependencies and make all appropriate configuration changes for you. For other systems, please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
 
-To start easy installation, please login to your Debian machine and become root (the administrative user). If your root account has its own password, type in the following in the terminal:
+To start easy installation, please login to your Linux machine and become root (the administrative user). If your root account has its own password, type in the following in the terminal:
 
     su
 
@@ -14,9 +14,13 @@ Execute the following command to install the prerequisite application curl:
 
     apt-get update ; apt-get install -y curl
 
-Then run the command below:
+Then, for Debian, run the command below:
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" -o /root/tcat-deploy-debian.sh ; /bin/bash /root/tcat-deploy-debian.sh
+
+Or, for Ubuntu, run the command below:
+
+    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-ubuntu.sh" -o /root/tcat-deploy-ubuntu.sh ; /bin/bash /root/tcat-deploy-ubuntu.sh
 
 You will be asked to enter a few things before you start the installation script:
 * The name of your machine
@@ -30,8 +34,6 @@ You will be asked to enter a few things before you start the installation script
 * A desired username and password to access DMI-TCAT's capture interface.
 
 Once the script finished, DMI-TCAT will be operational and you can start by [creating your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
-
-(a similar script will become available for Ubuntu user shortly)
 
 ### Manual installation
 
