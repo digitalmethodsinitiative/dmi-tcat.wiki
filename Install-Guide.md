@@ -22,6 +22,8 @@ Otherwise, for Ubuntu, run the command below:
 
     curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-ubuntu.sh" -o /root/tcat-deploy-ubuntu.sh ; /bin/bash /root/tcat-deploy-ubuntu.sh
 
+*Note for Ubuntu users*: the search on geographic boundaries is only available from Ubuntu 15.04 onwards as lower versions do not have MySQL 5.6 and the necessary PHP libraries.
+
 You will be asked to enter a few things before you start the installation script:
 * The hostname of your machine
 * The Linux user name, password, and group name under which you want to run DMI-TCAT
