@@ -98,7 +98,7 @@ Optional: if you want to run the [capture scripts](#test-the-capturing-scripts) 
 
 ### Authentication and access
 
-DMI-TCAT has two main interfaces: the query manager (http://youserver.tld/capture/) and the analysis interface (http://yourserver.tld/analysis/).
+DMI-TCAT has two main interfaces: the query manager (youserver.tld/capture/) and the analysis interface (yourserver.tld/analysis/).
 
 Note that the query manager is accessible via the Web and that [Twitter's TOS](https://dev.twitter.com/terms/api-terms) do not allow you to provide exports of Twitter content as a service. We therefore strongly recommend that you restrict who can access your DMI-TCAT's capture and analysis interfaces. The simplest way to do so for the Apache web server is via [htaccess authentication](http://www.htaccesstools.com/htaccess-authentication/).
 
