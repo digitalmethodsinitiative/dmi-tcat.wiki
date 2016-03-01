@@ -149,6 +149,10 @@ We are currently running DMI-TCAT on a cheap Linux machine with four processor c
 
 See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/).
 
+### Can I run/install TCAT on Amazon EC2
+
+Yes, ofcourse you can. Just choose either a Debian or a Ubuntu installation image and run the appropriate auto-installation script as describe in the [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/). Pay special attention to Security Groups however. Amazon firewalls the HTTP (webtraffic) port by default. You have to explicitely open the HTTP port in the Amazon interface.
+
 ### How can I upgrade DMI-TCAT?
 
 See our [upgrade guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT).
