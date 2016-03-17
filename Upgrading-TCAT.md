@@ -8,13 +8,13 @@ Change the AUTOUPDATE_ENABLED variable from false to _true_.
 
 Set the AUTOUPDATE_LEVEL to the appropriate value. Legal values are: trivial, substantial and expensive
 
-Since a lot of these update maintain locks on the database, capture may be blocked until the upgrade has finished. By setting the AUTOUPDATE_LEVEL to a lower value (such as trivial, or substantial for medium-sized datasets) you can avoid long lock times and interrupted captures. The downside will be that some upgrades, and therefore new features, may not become available.
+Since a lot of these update maintain locks on the database, capture may be blocked until the upgrade has finished. By setting the AUTOUPDATE_LEVEL to a lower value (such as trivial, or substantial for medium-sized datasets) you can avoid long lock times and interrupted captures. The downside will be that some upgrades, and therefore new features, may not become automatically available.
 
-# Update through the control panel
+# Update through the administration panel
 
-TCAT will inform you on the capture panel whenever a new update is available. By clicking on the upgrade link, a one-time background upgrade will be scheduled.
+TCAT will display a message on the administration panel whenever a new update is available. By clicking on the upgrade link, a one-time background upgrade will be scheduled.
 
-The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see previous paragraph).
+The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see the description in the previous paragraph).
 
 # Manually updating
 
