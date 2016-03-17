@@ -1,5 +1,21 @@
 Every now and then TCAT receives important upgrades or bug fixes. We distinguish regular feature upgrades from critical upgrades and important bug fixes. The administration panel will inform you whenever updates are available. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
 
+# Automatic upgrades
+
+TCAT features the possibility to automatically update itself in the background. Both your codebase and your database will be upgraded. To enable automatic upgrades, you will need to edit your config.php file and modify two variables.
+
+Change the AUTOUPDATE_ENABLED variable from false to _true_.
+
+Set the AUTOUPDATE_LEVEL to the appropriate value. Legal values are: trivial, substantial and expensive
+
+Since a lot of these update maintain locks on the database, capture may be blocked until the upgrade has finished. By setting the AUTOUPDATE_LEVEL to a lower value (such as trivial, or substantial for medium-sized datasets) you can avoid long lock times and interrupted captures. The downside will be that some upgrades, and therefore features, may not become available.
+
+# Update through the control panel
+
+
+
+# Manually updating
+
 ## Short version
 * log in to your server
 * disable controller.php in your crontab
