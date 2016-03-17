@@ -12,7 +12,9 @@ Since a lot of these update maintain locks on the database, capture may be block
 
 # Update through the control panel
 
+TCAT will inform you on the capture panel whenever a new update is available. By clicking on the upgrade link, a one-time background upgrade will be scheduled.
 
+The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see previous paragraph).
 
 # Manually updating
 
