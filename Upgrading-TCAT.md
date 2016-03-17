@@ -8,7 +8,7 @@ Change the AUTOUPDATE_ENABLED variable from false to _true_.
 
 Set the AUTOUPDATE_LEVEL to the appropriate value. Legal values are: trivial, substantial and expensive
 
-Since a lot of these update maintain locks on the database, capture may be blocked until the upgrade has finished. By setting the AUTOUPDATE_LEVEL to a lower value (such as trivial, or substantial for medium-sized datasets) you can avoid long lock times and interrupted captures. The downside will be that some upgrades, and therefore features, may not become available.
+Since a lot of these update maintain locks on the database, capture may be blocked until the upgrade has finished. By setting the AUTOUPDATE_LEVEL to a lower value (such as trivial, or substantial for medium-sized datasets) you can avoid long lock times and interrupted captures. The downside will be that some upgrades, and therefore new features, may not become available.
 
 # Update through the control panel
 
