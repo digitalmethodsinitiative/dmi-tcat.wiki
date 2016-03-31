@@ -7,9 +7,9 @@ If you are using DMI-TCAT, please refer to this paper: Erik Borra, Bernhard Ried
 * Bernhard Rieder - [personal page](http://rieder.polsys.net)
 
 ### Contributions
-* [Emile den Tex](https://github.com/dentoir) (database optimisation and sentiment analysis)
+* [Emile den Tex](https://github.com/dentoir) (Implementing new features, fixing bugs)
 * [Hoylen Sue](https://github.com/hoylen) (Various changes to make the life of users easier)
-* [Eelke Hermens](https://github.com/eelkeh) (URl expansion)
+* [Eelke Hermens](https://github.com/eelkeh) (URL expansion)
 
 ### We used
 * MySQL
