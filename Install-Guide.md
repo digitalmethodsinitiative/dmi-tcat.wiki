@@ -1,47 +1,130 @@
-### Automated install (for Debian and Ubuntu - also on Amazon EC2)
+## Overview
 
-If your server is running Debian GNU/Linux 8.0 (Jessie) or newer, or Ubuntu 14.04 (Trusty) or newer, we recommend using our easy auto-installation script. The script will install all dependencies and make all appropriate configuration changes for you. For other systems, please read our [manual installation instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide#manual-installation) below.
+TCAT can be easily installed using the installation script. The script runs on Debian and Ubuntu Linux. For instructions on using the install script, see the [automated installation](#automated-installation) section.
 
-To start easy installation, please login to your Linux machine and become root (the administrative user). If your root account has its own password, type in the following in the terminal:
+TCAT can also be installed manually. This involves installing and configuring: a MySQL database for TCAT to use, a Web server to run the PHP scripts, and TCAT itself. For information about manual installation, see the [manual installation](#Manual-installation) section.
 
-    su
+If problems are encountered, the [common problems](#Common-problems) section might provide useful information.
 
-Otherwise you will be using sudo, type in:
+## Automated installation
 
-    sudo su
+An install script is available to automate the process of installing and configuring TCAT on Linux. Currently, only Debian and Ubuntu Linux is supported. The script is ideal for installing TCAT on a virtual machine, such as Amazon EC2 instances.
 
-Execute the following command to install the prerequisite application curl:
+### Requirements
 
-    apt-get update ; apt-get install -y curl
+- Debian GNU/Linux 8.0 (Jessie) or newer; or
+- Ubuntu 14.04 (Trusty) or newer;
+- Twitter API credentials (these can be obtained from <https://apps.twitter.com>).
 
-Then, for Debian, run the command below:
+It has been designed to run on a new installation of Linux. The script will install all dependencies and make all appropriate configuration changes. It downloads and installs MySQL/MariaDB, PHP and the Apache Web Server. Therefore, it is designed to work on a system that does not yet have those components.
 
-    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-debian.sh" -o /root/tcat-deploy-debian.sh ; /bin/bash /root/tcat-deploy-debian.sh
+**Note for Ubuntu:** the search on geographic boundaries is only available from Ubuntu 15.04 onwards as lower versions do not have MySQL 5.6 and the necessary PHP libraries.
 
-Otherwise, for Ubuntu, run the command below:
+### Instructions
 
-    curl -s "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-deploy-ubuntu.sh" -o /root/tcat-deploy-ubuntu.sh ; /bin/bash /root/tcat-deploy-ubuntu.sh
+#### Step 1: Download the install script
 
-*Note for Ubuntu users*: the search on geographic boundaries is only available from Ubuntu 15.04 onwards as lower versions do not have MySQL 5.6 and the necessary PHP libraries.
+To use _curl_ to download the install script, if _curl_ is not not available install it using:
 
-You will be asked to enter a few things before you start the installation script:
-* The hostname of your machine
-* The Linux user name, password, and group name under which you want to run DMI-TCAT
-* Your MySQL root user name and password
-* A MySQL username and password for the DMI-TCAT database. If the user does not already exist, the installation script will make one for you.
-* If you don't have one already, create a Twitter application on https://dev.twitter.com/apps/new
-  * From the API Keys page you will need the "API key" and "API secret" 
-  * Create an access token and use the "access token" and "access token secret"
-* The desired username and password to access DMI-TCAT's analysis interface.
-* The desired username and password to access DMI-TCAT's capture interface.
+    sudo apt-get install curl
 
-Once the script finished, DMI-TCAT will be operational and you can start by [creating your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
+Download the install script (the `-O`, capital-o, option saves it to a local file with the same name as the remote file):
 
-### Manual installation
+    curl -O "https://raw.githubusercontent.com/digitalmethodsinitiative/dmi-tcat/master/helpers/tcat-install-linux.sh"
 
-While DMI-TCAT's web interface is easy to use for non-technical people, installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. DMI-TCAT has been tested on both Linux and OSX.
+Make it executable:
 
-Clone the GIT repository into your web directory: `git clone https://github.com/digitalmethodsinitiative/dmi-tcat.git` or download the zip from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
+    chmod a+x tcat-install-linux.sh
+
+#### Step 2: Run the install script
+
+The script can be run in interactive mode, where it prompts the user for the parameters it needs:
+
+    sudo ./tcat-install-linux.sh
+
+Note: it must be run with root privileges. The above example uses the _sudo_ command to do this.
+
+It will prompt for:
+
+- Twitter API consumer key;
+- Twitter API consumer secret;
+- Twitter API user token;
+- Twitter API user secret;
+- Mode of tweet capture to perform (phrases/keywords, follow users, or 1% sample);
+- Whether to expand URLs in tweets or not;
+- The name of the server;
+- Whether to allow TCAT to automatically upgrade itself or not; and
+- Other advanced parameters (but usually the default values for these can be used).
+
+The name of the server is very important. It will be the name of the machine in the URL used to access the TCAT Web pages. It must be the host name or IP address of the machine TCAT is being installed on.
+
+The script will confirm the parameters before proceeding with the install. If the values are incorrect, answer "n" to edit the values. Answer "y" to start the installation process.
+
+#### Step 3: Wait for the installation process to finish
+
+Wait while the install script downloads and configures the required components. These components include the TCAT files, MySQL/MariaDB database, PHP and the Apache Web Server.
+
+The install script, by default, will run `apt-get update` and `apt-get upgrade` at the start of the process, to ensure the system is up to date.
+
+**Note for Debian:** when installing on Debian, the installation process it will prompt for a "MySQL product to configure" when _mysql-apt-config_ is installed. Press the down key on your keyboard to select "Apply" and then press the return key to continue.
+
+#### Step 4: Use TCAT
+
+When the install finishes, details on how to access TCAT are printed out.
+
+If you did not set login passwords in the advanced parameters, highly-secure random passwords will be generated and displayed at the end of the installation process. Please save these passwords in a password manager program: you are not expected to memorize them! Copy and paste the passwords into the Web browser: you are also not expected to type them in!
+
+Using a Web browser, login to the TCAT capture page and [create your first query bin](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ#what-is-a-query-bin-and-how-can-i-formulate-queries).
+
+### Other ways to run the install script
+
+#### Providing parameters in a configuration file
+
+Instead of interactively providing some/all of the parameters, they can be supplied in a configuration file.
+
+    sudo ./tcat-install-linux.sh -c myconfigfile.txt
+
+The configuration file should contain the TCAT installer parameters. See the first section of the install script for a list of them. If the configuration file does not set a parameter, the default value from the install script are used.
+
+The TCAT installer parameters are represented by bash shell environment variables. The install script treats the configuration file as a bash script, which it sources.
+
+#### Running in batch mode
+
+The script can be run in batch mode, where it does not prompt the user for any information (except during one part of the installation process on Debian).
+
+    sudo ./tcat-linux-install.sh -b -c myconfigfile.txt
+
+For batch mode to work, a configuration file must be supplied with the four Twitter API parameters. The configuration file may contain other parameters, but minimally those Twitter API parameters must be specified. Unlike the other parameters, the install script does not have built-in defaults for the Twitter API parameters.
+
+#### Automatically saving the TCAT login account details
+
+By default, the TCAT Web login username and passwords are not saved anywhere in plain text.
+
+The install script can save them to a text file, if requested with the `-l` (lowercase-L) option:
+
+    sudo ./tcat-install-linux.sh -l
+
+This can be useful for saving a copy of the randomly generated password on the installation machine. But please consider the security implications before using this feature.
+
+#### Other options
+
+See the help message for more options:
+
+    ./tcat-install-linux.sh -h
+
+### Resetting the TCAT Web login passwords
+
+The TCAT Web logins are securely stored in an Apache _htpasswd_ basic authentication file. To reset a password to a new value:
+
+    sudo htpasswd /etc/apache2/tcat.htpasswd admin
+    
+Substitute "admin" for the login username (the default logins are named "admin" and "tcat").
+
+## Manual installation
+
+While DMI-TCAT's Web interface is easy to use for non-technical people, manually installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. DMI-TCAT has been tested on both Linux and OSX.
+
+Clone the Git repository into your Web directory: `git clone --depth 1 https://github.com/digitalmethodsinitiative/dmi-tcat.git` or download a ZIP file from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
 
 ### Prerequisites
 
@@ -219,14 +302,14 @@ In order to do polygonal searches on geobins through the analysis panel, you wil
 You can start tracking GEO located Tweets if you have defined 'track' in your CAPTUREROLES in config.php (which is the default setting).
 Head to the admin panel of TCAT, create a new bin with type 'geo track'. You should see a form with an option to define one or more 'bounding boxes'. These boxes are quadrilaterals on the world map signifying the areas and locations you would wish to track Tweets from. Please read the instructions below that form for more details.
 
-### <a name="commonproblems"></a>Common problems
+## Common problems
 
 If a normal connection to Twitter cannot be established, our application will display the server response in the log file. Please study it carefully because it will hint to a solution.
 
-#### 401 unauthorized header in server reply
+### 401 unauthorized header in server reply
 
 This usually signifies incorrect credentials. Make sure you have edited config.php correctly and filled in the four neccessary authentication parameters in the section of the script you are running (track, follow or onepercent).
 
-#### 'error' => 'error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure'
+### 'error' => 'error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure'
 
 If you see this cryptic looking message, it means your PHP installation does not accept the Twitter method of encrypting traffic. You are probably running this tool on Mac OS and using the Macports version of PHP. You will need to add a line of source code to work around this problem. See this [issue](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/8#issuecomment-37349887) for more information.
