@@ -10,7 +10,7 @@ The following paper explains the rationale behind the tool and introduces some o
 * Erik Borra, Bernhard Rieder, (2014) "[Programmed method: developing a toolset for capturing and analyzing tweets](http://www.emeraldinsight.com/doi/full/10.1108/AJIM-09-2013-0094)", Aslib Journal of Information Management, Vol. 66 Iss: 3, pp.262 - 278.
 
 ## Further Information
-* [Installation Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)
+* [Installation Guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide/)
 * [Upgrading TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT/)
 * [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ/)
 * [Credits](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Credits/)
