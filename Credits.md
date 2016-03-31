@@ -8,6 +8,7 @@ If you are using DMI-TCAT, please refer to this paper: Erik Borra, Bernhard Ried
 
 ### Contributions
 * [Emile den Tex](https://github.com/dentoir) (database optimisation and sentiment analysis)
+* [Hoylen Sue](https://github.com/hoylen) (Various changes to make the life of users easier)
 * [Eelke Hermens](https://github.com/eelkeh) (URl expansion)
 
 ### We used
