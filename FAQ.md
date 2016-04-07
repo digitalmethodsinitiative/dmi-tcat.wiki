@@ -147,7 +147,7 @@ We are currently running DMI-TCAT on a cheap Linux machine with four processor c
 
 ### How can I install DMI-TCAT?
 
-See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/).
+See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide).
 
 ### Can I run/install TCAT on Amazon EC2
 
