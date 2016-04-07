@@ -1,7 +1,7 @@
 This FAQ will benefit from your questions! If you have a question which is not answered here, do not hesitate to open an [issue](https://github.com/digitalmethodsinitiative/dmi-tcat/issues) and request more information.
 
 ### What is DMI-TCAT?
-DMI-TCAT allows for the study of the full array of objects and subjects when doing Twitter research: disasters, events, political campaigns (and elections), social issues, conversations, revolutions, the 1% random sample, geotagged tweets, stock prices, celebrity awards, cities, and most recently the national. The DMI-TCAT tool, which can be downloaded and installed on a server (with [GitHub instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/)), allows for a battery of analyses of a tweet collection (also made via the Twitter APIs sourced by DMI-TCAT), from simple and experimental activity measures to those concerning mention, reply, hashtag, URL reference, retweet and other analytical opportunities. DMI-TCAT has been designed for data collection and analytical prep and may be used in conjunction with tabular data analysis tools and network analysis tools such as [Gephi](http://www.gephi.org).
+DMI-TCAT allows for the study of the full array of objects and subjects when doing Twitter research: disasters, events, political campaigns (and elections), social issues, conversations, revolutions, the 1% random sample, geotagged tweets, stock prices, celebrity awards, cities, and most recently the national. The DMI-TCAT tool, which can be downloaded and installed on a server (with [GitHub instructions](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide/)), allows for a battery of analyses of a tweet collection (also made via the Twitter APIs sourced by DMI-TCAT), from simple and experimental activity measures to those concerning mention, reply, hashtag, URL reference, retweet and other analytical opportunities. DMI-TCAT has been designed for data collection and analytical prep and may be used in conjunction with tabular data analysis tools and network analysis tools such as [Gephi](http://www.gephi.org).
 
 ### Why DMI-TCAT?
 We attempt to lower the barrier of entry to Twitter research by providing a freely available platform built on publicly available data  which requires little or no custom programming and scales to datasets of hundreds of millions of tweets using consumer hardware. DMI-TCAT provides robust and reproducible data capture and analysis, allow easy import and export of data, interlink with existing analytics software, and guarantee methodological transparency by publishing the source code.
@@ -147,11 +147,11 @@ We are currently running DMI-TCAT on a cheap Linux machine with four processor c
 
 ### How can I install DMI-TCAT?
 
-See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide).
+See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide/).
 
 ### Can I run/install TCAT on Amazon EC2
 
-Yes, ofcourse you can. Just choose either a Debian or a Ubuntu installation image and run the appropriate auto-installation script as describe in the [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Install-Guide/). Pay special attention to Security Groups however. Amazon firewalls the HTTP (webtraffic) port by default. You have to explicitely open the HTTP port in the Amazon interface.
+Yes, ofcourse you can. Just choose either a Debian or a Ubuntu installation image and run the appropriate auto-installation script as describe in the [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide/). Pay special attention to Security Groups however. Amazon firewalls the HTTP (webtraffic) port by default. You have to explicitely open the HTTP port in the Amazon interface.
 
 ### How can I upgrade DMI-TCAT?
 
