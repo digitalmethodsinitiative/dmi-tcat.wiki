@@ -4,7 +4,7 @@ TCAT can be easily installed using the installation script. The script runs on D
 
 TCAT can also be installed manually. This involves installing and configuring: a MySQL database for TCAT to use, a Web server to run the PHP scripts, and TCAT itself. For information about manual installation, see the [manual installation](#Manual-installation) section.
 
-If problems are encountered, the [common problems](#Common-problems) section might provide useful information.
+If problems are encountered, the [common problems](#common-problems) section might provide useful information.
 
 ## Automated installation
 
@@ -223,7 +223,7 @@ Now you are ready to test things. Go to `dmi-tcat/capture/stream` and run `php d
 
 Check the logs to see whether anything unusual has happened. Go to `dmi-tcat/logs` and run `tail *log`. Inspect it for errors. If no error is found, you you are ready to install the crontab.
 
-Refer to the list of [common problems](#commonproblems) if you notice any error messages.
+Refer to the list of [common problems](#common-problems) if you notice any error messages.
 
 ### Install crontab
 
