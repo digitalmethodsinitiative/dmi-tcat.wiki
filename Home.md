@@ -1,4 +1,4 @@
-The Digital Methods Initiative Twitter Capture and Analysis Toolset (DMI-TCAT) is a set of tools to retrieve and collect tweets from Twitter and to analyze them in various ways. It is written mostly in PHP and runs in a webserver (LAMP) environment.
+The Digital Methods Initiative Twitter Capture and Analysis Toolset (DMI-TCAT) is a set of tools to retrieve and collect tweets from Twitter and to analyze them in various ways. It is written mostly in PHP and runs in a webserver (LAMP) environment. On a Ubuntu or Debian machine, installation can be done with [one command](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide#automated-installation).
 
 DMI-TCAT provides robust and reproducible data capture and analysis, and interlinks with existing analytical software. Analytical features are based on two main ideas:
 * captured datasets can be refined in different ways (search queries, exclusions, date range, etc.) and
