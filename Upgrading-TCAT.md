@@ -1,8 +1,18 @@
 Every now and then TCAT receives important upgrades or bug fixes. We distinguish regular feature upgrades from critical upgrades and important bug fixes. The administration panel will inform you whenever updates are available. It is recommended to keep your installation up-to-date. Please follow these steps when upgrading your own installation.
 
-# Automatic upgrades
+There are three ways to upgrade TCAT:
 
-TCAT features the possibility to automatically update itself in the background. Both your codebase and your database will be upgraded. To enable automatic upgrades, you will need to edit your config.php file and modify two variables.
+- Automatic updates
+- Update through the administration panel
+- Manual updates
+
+# Automatic updates
+
+TCAT features the possibility to automatically update itself in the background. Both your codebase and your database will be upgraded.
+
+Automatic updates can be enabled when installing TCAT using the _helper/tcat-install-linux.sh_ install script. By default it is disabled.
+
+To enable automatic upgrades, you will need to edit your config.php file and modify two variables.
 
 Change the AUTOUPDATE_ENABLED variable from false to _true_.
 
@@ -14,25 +24,21 @@ Since a lot of these update maintain locks on the database, capture may be block
 
 TCAT will display a message on the administration panel whenever a new update is available. By clicking on the upgrade link, a one-time background upgrade will be scheduled.
 
-The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see the description in the previous paragraph).
+The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see the description in the previous section).
 
-# Manually updating
+# Manual updates
 
-## Short version
+These are the steps to manually update TCAT:
 
 * Step 1: Disable the cron jobs.
-* Step 2: Kill all dmi-tcat processes (i.e. controller.php, dmitcat_*).
+* Step 2: Kill all running dmi-tcat processes (i.e. controller.php, dmitcat_*).
 * Step 3: Remove all files in the proc directory.
 * Step 4: Pull the latest code.
-* Step 5: Upgrade the database (optional) by running common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
+* Step 5: Upgrade the database (see the [database upgrade](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) section below for details)
 * Step 6: Re-enable the cron jobs.
 * Step 7: Check TCAT is running properly.
 
-## Long version
-
-The following example commands assume the installation settings used by the _helpers/tcat-install-linux.sh_ install script. If TCAT was installed differently, the commands may need to be modified.
-
-The following steps are all performed on the machine running TCAT.
+The example commands below assume TCAT was installed using the _helpers/tcat-install-linux.sh_ install script (where TCAT is installed in _/var/www/dmi-tcat_ and owned by the "tcat" user). They may need to be modified if TCAT was installed differently.
 
 ### Step 1: Disable the cron jobs
 
@@ -51,7 +57,7 @@ The TCAT jobs are "controller.php" and (if the URL expander has been installed) 
 For example,
 
 ```
-# * * * * * tcat (cd /var/www/dmi-tcat/capture/stream/; php controller.php)
+# * * * * * tcat (cd "/var/www/dmi-tcat/capture/stream"; php controller.php)
 # 0 * * * * tcat (cd "/var/www/dmi-tcat/helpers"; sh urlexpand.sh)
 ```
 
@@ -74,6 +80,8 @@ $ kill 32655
 ```
 _( the number in the column after john specifies the process ID you will need to kill )_
 
+TODO: does this example also detects the URL expander process? Should also change "john" to "tcat".
+
 ### Step 3: Remove all files in the proc directory
 
 Run the following command:
@@ -93,9 +101,9 @@ $ cd /var/www/dmi-tcat
 $ sudo  su tcat -c "git pull"
 ```
 
-### Step 5: Upgrade the database _(optional)_
+### Step 5: Upgrade the database
 
-See the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below.
+This step may be optional. See the [database upgrade](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) section below for details.
 
 ### Step 6: Re-enable the controller.php cron job
 
