@@ -6,7 +6,7 @@ There are three ways to upgrade TCAT:
 - Update through the administration panel
 - Manual updates
 
-# Automatic updates
+## Automatic updates
 
 TCAT features the possibility to automatically update itself in the background. Both your codebase and your database will be upgraded.
 
@@ -20,13 +20,13 @@ Set the AUTOUPDATE_LEVEL to the appropriate value. Legal values are: trivial, su
 
 Since a lot of these update maintain locks on the database, capture may be blocked until the upgrade has finished. By setting the AUTOUPDATE_LEVEL to a lower value (such as trivial, or substantial for medium-sized datasets) you can avoid long lock times and interrupted captures. The downside will be that some upgrades, and therefore new features, may not become automatically available.
 
-# Update through the administration panel
+## Update through the administration panel
 
 TCAT will display a message on the administration panel whenever a new update is available. By clicking on the upgrade link, a one-time background upgrade will be scheduled.
 
 The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see the description in the previous section).
 
-# Manual updates
+## Manual updates
 
 These are the steps to manually update TCAT:
 
@@ -34,7 +34,7 @@ These are the steps to manually update TCAT:
 * Step 2: Kill all running dmi-tcat processes (i.e. controller.php, dmitcat_*).
 * Step 3: Remove all files in the proc directory.
 * Step 4: Pull the latest code.
-* Step 5: Upgrade the database (see the [database upgrade](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) section below for details)
+* Step 5: Upgrade the database (optional, see [Upgrading database tables](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) section for details)
 * Step 6: Re-enable the cron jobs.
 * Step 7: Check TCAT is running properly.
 
@@ -103,7 +103,7 @@ $ sudo  su tcat -c "git pull"
 
 ### Step 5: Upgrade the database
 
-This step may be optional. See the [database upgrade](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) section below for details.
+This step may be optional. See the [Upgrading database tables](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) section below for details.
 
 ### Step 6: Re-enable the controller.php cron job
 
@@ -153,7 +153,7 @@ If you are executing expensive updates on a very big database (with millions of 
 
 The upgrade.php script can be safely run multiple times. It will only consider bins and tables which need updates (and will thus not redo any completed operations).
 
-**Command-line options for upgrade.php**
+### Command-line options for upgrade.php
 
 If you are confident you know what your are doing, you can instruct upgrade.php to execute certain steps, or all steps automatically. This allows you to run upgrade.php from cron and keep your database up-to-date without user interaction. Remember: executing the script while a track process on a bin is running is strongly discouraged, as a deadlock situation is likely to occur.
 
@@ -167,7 +167,7 @@ That said, these are the additional command-line options to upgrade.php
 binname                  ( restrict updates to this bin, ignoring others; specify a single bin only )
 ```
 
-**Handling upgrades to very big datasets**
+### Handling upgrades to very big datasets
 
 When you must upgrade a large bin with minimal downtime, you could follow this procedure:
 
