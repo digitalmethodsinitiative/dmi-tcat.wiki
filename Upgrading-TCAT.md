@@ -19,25 +19,45 @@ The AUTOUPDATE_LEVEL, as defined in config.php will be honored (see the descript
 # Manually updating
 
 ## Short version
-* log in to your server
-* disable controller.php in your crontab
-* kill all dmi-tcat processes (i.e. controller.php, dmitcat_*)
-* remove all files in the proc directory
-* pull the latest code
-* run common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
-* re-enable controller.php in your crontab
+
+* Step 1: Disable the cron jobs.
+* Step 2: Kill all dmi-tcat processes (i.e. controller.php, dmitcat_*).
+* Step 3: Remove all files in the proc directory.
+* Step 4: Pull the latest code.
+* Step 5: Upgrade the database (optional) by running common/upgrade.php (see the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below)
+* Step 6: Re-enable the cron jobs.
+* Step 7: Check TCAT is running properly.
 
 ## Long version
 
-### Disable controller.php in your system's crontab
+The following example commands assume the installation settings used by the _helpers/tcat-install-linux.sh_ install script. If TCAT was installed differently, the commands may need to be modified.
 
-On your command line, type `crontab -e` to edit the crontab. Make sure you edit the crontab as the user for which you made dmi-tcat/logs, dmi-tcat/proc and dmi-tcat/analysis/cache writeable.
+The following steps are all performed on the machine running TCAT.
 
-Prepend your crontab line with the comment symbol (#) during the upgrade. E.g.: `# * * * * * (cd /var/www/dmi-tcat/capture/stream/; php controller.php)`
+### Step 1: Disable the cron jobs
 
-Make sure to save your changes.
+Open the cron file that runs the TCAT cron jobs.
 
-### Kill all running dmi-tcat processes
+If cron was configured by the TCAT installation script, edit the system cron file for TCAT:
+
+```sh
+$ sudoedit /etc/cron.d/tcat
+```
+
+If cron was configured manually in a particular user's crontab, edit it using `crontab -e` or `sudo crontab -u username -e` (if it is not the current user).
+
+Comment out the TCAT jobs by prepending the comment symbol (#) in front of them.
+The TCAT jobs are "controller.php" and (if the URL expander has been installed) "urlexpand.sh".
+For example,
+
+```
+# * * * * * tcat (cd /var/www/dmi-tcat/capture/stream/; php controller.php)
+# 0 * * * * tcat (cd "/var/www/dmi-tcat/helpers"; sh urlexpand.sh)
+```
+
+Save the changes.
+
+### Step 2: Kill all running dmi-tcat processes
 
 You need to make sure TCAT is not running. Either reboot your server, or kill the processes manually.
 For manual killing, log in to your server or console, then find all the processes related to TCAT and kill them one-by-one. For example:
@@ -54,33 +74,42 @@ $ kill 32655
 ```
 _( the number in the column after john specifies the process ID you will need to kill )_
 
-### Remove all files in the proc/ directory
+### Step 3: Remove all files in the proc directory
 
-Log into your console or server, then head to the installation directory of tcat and execute:
+Run the following command:
 
-```bash
-$ rm -f proc/*
+```sh
+$ sudo rm -f /var/www/dmi-tcat/proc/*
 ```
 
-### Pull the latest code
+### Step 4: Pull the latest code
 
-Now it's time to retrieve the latest version of DMI-TCAT. Log into your console or server, then head to the installation directory of dmi-tcat and execute:
+Retrieve the latest version of DMI-TCAT.
 
-```bash
-$ git pull
+In the TCAT directory, run "git pull" as the user who owns the TCAT files:
+
+```sh
+$ cd /var/www/dmi-tcat
+$ sudo  su tcat -c "git pull"
 ```
 
-### Upgrade your database using the upgrade script _(optional)_
+### Step 5: Upgrade the database _(optional)_
 
 See the [upgrade section](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT#upgrading-database-tables) below.
 
-### Re-enable controller.php in your system crontab
+### Step 6: Re-enable the controller.php cron job
 
 We are ready to bring TCAT back online. Remove the comment symbol (#) you've added in an earlier step so that controller.php will start again automatically.
 
-### Inspect the contents of controller.log
+### Step 7: Check TCAT is running properly
 
-The root folder of your TCAT installation contains a folder called logs with all the logfiles. After a successful upgrade, controller.log should look something like this:
+Inspect the contents of the controller's log file:
+
+```sh
+tail -f /var/www/dmi-tcat/logs/controller.log
+```
+
+After a successful upgrade, controller.log should look something like this:
 
 ```
 2014-09-24 15:08:00 script track was not running - starting
@@ -142,4 +171,3 @@ When you must upgrade a large bin with minimal downtime, you could follow this p
 * after the script has finished, re-enable the big bin via the administration panel
 
 Repeating the last three steps bin by bin allows you to upgrade a server with large datasets.
-
