@@ -12,9 +12,6 @@ An install script is available to automate the process of installing and configu
 
 ### Requirements
 
-- Ubuntu 15.04
-- Debian GNU/Linux 8.0 (Jessie); or
-- Ubuntu 14.04 (Trusty) or newer;
 - Twitter API credentials (these can be obtained from <https://apps.twitter.com>);
 - One of the following Linux distributions:
     - Ubuntu 15.10 (recommended), 15.04 or 14.04, or
@@ -144,6 +141,8 @@ While capturing Twitter data from the streaming API does not need a lot of resou
  * posix
 * MySQL >= 5.5.3 (>= 5.6 if you would like to be able to search on GEO bounding polygon)
 * Functioning sendmail binary for mail reports
+
+Note: currently TCAT does not work with PHP 7.
 
 ### Database setup
 
