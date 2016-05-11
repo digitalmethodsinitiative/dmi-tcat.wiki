@@ -19,7 +19,7 @@ An install script is available to automate the process of installing and configu
 
 It has been designed to run on a new installation of Linux. The script will install all dependencies and make all appropriate configuration changes. It downloads and installs MySQL/MariaDB, PHP and the Apache Web Server. Therefore, it is designed to work on a system that does not yet have those components.
 
-**Note for Ubuntu:** the install script is not supported on Ubuntu 16.10, because TCAT does not yet work with PHP 7. The search on geographic boundaries is only available in Ubuntu 15.04 or 15.10, because 14.04 does not have MySQL 5.6 and the necessary PHP libraries. 
+**Note for Ubuntu:** the install script is not supported on Ubuntu 16.04, because TCAT does not yet work with PHP 7. The search on geographic boundaries is only available in Ubuntu 15.04 or 15.10, because 14.04 does not have MySQL 5.6 and the necessary PHP libraries. 
 
 ### Instructions
 
