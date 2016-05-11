@@ -162,7 +162,7 @@ Modify config.php to reflect your setup, after copying a template file `cp dmi-t
   * If you chose 'track', insert your OAuth API keys from twitter in the code block just below `if (!defined('CAPTURE') || !strcmp(CAPTURE, "track")) {`
   * If you chose 'follow', insert your OAuth API keys from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "follow")) {`
   * If you chose 'onepercent', insert your OAuth API keys from twitter in the code block just below `} elseif(!strcmp(CAPTURE, "onepercent")) {`
-* make sure your file root (BASE_FILE) and root URL (BASE_URL) are set correct
+* make sure your root URL (BASE_URL) is set correct
 * Go over the other variables in the script and give them sensible values for your setup (e.g. in some cases, the "PHP_CLI" variable needs to be changed to the location of the PHP binary on your installation).
 
 Create the cache dir for exports and make it writeable for the web server, e.g.:
