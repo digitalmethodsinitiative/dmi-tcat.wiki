@@ -122,6 +122,10 @@ All input fields accept multiple phrases or keywords to specify (AND) or expand 
 * Tweet exports allow you to retrieve random samples of your selection, lists of retweets, etcetera.
 * Networks exports include mention and reply networks, co-hashtag graph, various bi-partite graphs
 * Experimental modules include the cascade, sentiment analysis, and associational profiler
+* Exports of potential gaps in your data shows you when TCAT was not running and helps you verify the completeness of your dataset
+* Exports of rate limit estimates gives you an educated guess(*) as to how many tweets where lost in your dataset, due to TCAT reaching Twitters API rate limit of 1% of all traffic
+
+(*) this estimate equals the number of tweets ratelimited in the queried interval multiplied by the portion your queried phrases represented within all queried phrases during that interval
 
 We also have a [video tutorial](https://www.youtube.com/watch?v=ex97eoorUeo&list=PLKzQwIKtJvv9lwyYxh4708Nqo6YC6-YH4&index=6) that takes you through the various analytical modules.
 
