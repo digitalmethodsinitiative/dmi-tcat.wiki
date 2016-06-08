@@ -150,6 +150,9 @@ Create a MySQL database and a database user to access it. E.g. `CREATE DATABASE 
 
 The database user will need the following privileges on the database: `CREATE, DROP, LOCK TABLES, ALTER, DELETE, INDEX, INSERT, SELECT,UPDATE,CREATE TEMPORARY TABLES`
 
+It is also recommended to install the MySQL Server Time Zone Support, which may not be installed by default. This usually requires you to issue a single command.
+Please read here: https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html
+
 ### Config
 
 Modify config.php to reflect your setup, after copying a template file `cp dmi-tcat/config.php.example dmi-tcat/config.php`
