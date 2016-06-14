@@ -6,4 +6,9 @@
 
 [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ)
 
+[Change log](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Change-log)
+
 [Credits](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Credits/)
+
+[Developers test plan](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Developers-test-plan)
+
