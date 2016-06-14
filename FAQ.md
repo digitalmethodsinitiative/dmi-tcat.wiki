@@ -105,6 +105,13 @@ The parse-csv.php script in the capture/ids directory can help you pre-parse you
 
 `https://twitter.com/micania/status/616148971988348928`
 
+Often, a subset of your tweets can no longer be retrieved from Twitter (the output of the lookup.php script indicates this). There may be several reasons for this:
+
+* The user has deleted her account or this particular tweet
+* Twitter has deleted the account or tweet
+* The user has started protecting her account, making all her tweets inaccessible
+* The tweet is censored in the country you are accessing Twitter from
+
 ### How can I migrate data between DMI-TCAT installations?
 
 See the import and export scripts in `dmi-tcat/helpers`.
