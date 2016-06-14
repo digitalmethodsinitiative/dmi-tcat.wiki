@@ -95,6 +95,16 @@ To import the data, go to `dmi-tcat/import` and edit the file `import-jsondump.p
 
 We have an experimental script to import data from Gnip. If you would like to use it, please open a [new issue](https://github.com/digitalmethodsinitiative/dmi-tcat/issues) and we will send it to you.
 
+### Fetch tweets from CSV files
+
+Some users have CSV files containing references to tweets (by ID or URL) and want to use TCAT to analyse their dataset. TCAT can refetch those tweets from the Twitter API, to make the full set of analysis features available for them.
+
+The lookup.php script in the capture/ids directory executes these lookups. It requires as input a flat file with only numeric tweet IDs on single rows. Please edit the required parameters (such as bin name) in the header of this file before running it.
+
+The parse-csv.php script in the capture/ids directory can help you pre-parse your CSV files to be used by the lookup.php script above. It attempts to auto-recognize the CSV file structure and find the column containing Twitter URLS. The following format is expected:
+
+`https://twitter.com/micania/status/616148971988348928`
+
 ### How can I migrate data between DMI-TCAT installations?
 
 See the import and export scripts in `dmi-tcat/helpers`.
