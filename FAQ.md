@@ -105,7 +105,7 @@ The parse-csv.php script in the capture/ids directory can help you pre-parse you
 
 `https://twitter.com/micania/status/616148971988348928`
 
-Often, a subset of your tweets can no longer be retrieved from Twitter (the output of the lookup.php script indicates this). There may be several reasons for this:
+Often, a subset of your tweets can no longer be retrieved from Twitter (the output of the lookup.php script will indicate which tweets could not be looked up). There may be several reasons for this:
 
 * The user has deleted her account or this particular tweet
 * Twitter has deleted the account or tweet
