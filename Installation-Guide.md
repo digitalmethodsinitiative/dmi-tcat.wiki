@@ -2,7 +2,7 @@
 
 TCAT can be easily installed using the installation script. The script runs on Debian and Ubuntu Linux. For instructions on using the install script, see the [automated installation](#automated-installation) section.
 
-TCAT can also be installed manually. This involves installing and configuring: a MySQL database for TCAT to use, a Web server to run the PHP scripts, and TCAT itself. For information about manual installation, see the [manual installation](#Manual-installation) section.
+TCAT can also be installed manually. This involves installing and configuring: a MySQL database for TCAT to use, a Web server to run the PHP scripts, and TCAT itself. For information about manual installation, see the [manual installation](#manual-installation) section.
 
 If problems are encountered, the [common problems](#common-problems) section might provide useful information.
 
