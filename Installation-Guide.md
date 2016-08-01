@@ -315,7 +315,9 @@ If a normal connection to Twitter cannot be established, our application will di
 
 ### 401 unauthorized header in server reply
 
-This usually signifies incorrect credentials. Make sure you have edited config.php correctly and filled in the four neccessary authentication parameters in the section of the script you are running (track, follow or onepercent).
+This _usually_ signifies incorrect credentials. Make sure you have edited config.php correctly and filled in the four neccessary authentication parameters in the section of the script you are running (track, follow or onepercent).
+
+If you are certain your credentials are correct, a second cause of this error message may be a (slightly) incorrect system time. Please verify your system clock time is accurate, and fix it if it isn't. You can install a tool like `ntp` to keep your system clock synchronized through internet.
 
 ### 'error' => 'error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure'
 
