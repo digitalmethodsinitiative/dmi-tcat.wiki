@@ -13,35 +13,44 @@ three main features:
 - Operations, performed on the resources.
 - Representations, of the resources.
 
-The resources and operations are documented in the _API functions_
-section below.
+The representation is controlled by the standard HTTP "Accept" header in the HTTP request.
 
-The representations supported are JSON and HTML.  The representation is
-controlled by the standard HTTP "Accept" header in the HTTP request.
+All API operations support JSON, HTML and plain text representations.
+Some API operations may support other representations too.
 
 ### JSON
 
 Normally, the API will be invoked by a computer program and will want
 to use the machine-readable JSON representation. This is also the
-default representation, if there is no HTTP "Accept" header.
+default representation, if there is no HTTP "Accept" header in the HTTP request.
 
 For example, using curl as the client the following will list all the
 query bins in JSON:
 
     curl -H "Accept: application/json" -u admin:«password» http://«hostname»/api/querybin.php
 
-Note: specifying the Accept header for JSON is unnecessary with _curl_, since _curl_ doesn't send an Accept header by default and therefore the default JSON representation will be used.
+Note: actually specifying the Accept header for JSON is unnecessary with _curl_,
+since _curl_ doesn't send an Accept header by default and therefore the
+default JSON representation will be returned.
 
 ### HTML
 
 For interactive use, the functions can be accessed via a Web browser,
-in which case the HTML representation is used. Note: this is because
+in which case the HTML representation is returned. Note: this is because
 Web browsers indicates in the HTTP "Accept" header that they would like
 to receive "text/html".
 
 For example, visit in a Web browser:
 
     http://«hostname»/api/querybin.php
+
+### Plain text
+
+Human readable text representation.
+
+For example,
+
+    curl -H "Accept: text/plain" -u admin:«password» http://«hostname»/api/querybin.php
 
 ## Command line invocation
 
@@ -57,6 +66,16 @@ command line options.
 
 ## API functions
 
+### API version
+
+Show the version of the API.
+
+Resource: http://«hostname»/api/
+
+Operation: GET
+
+Note: the trailing slash is mandatory.
+
 ### List query bins
 
 List the names of all query bins in the deployment of DMI-TCAT.
@@ -68,18 +87,22 @@ Operation: GET
 
 ### Query bin details
 
-Shows some basic information about a query bin.
+Shows some basic information about a specific query bin.
 
 Resource: http://«hostname»/api/querybin.php/«binName»
 
 Operation: GET
 
 
-### Query bin tweet details
+### Query bin tweets
 
-Shows the number of tweets in the selected time period.
+Warning: the information returned is different between JSON/HTML and CSV/TSV representations.
 
-Note: JSON not available.
+In JSON or HTML representations, shows the number of tweets in the selected time period (or all tweets, if no
+time period is specified).
+
+In CSV or TSV, exports the actual tweets in the selected time period. Note: this is currently implemented
+as a HTTP redirection to the URL of the existing export function in DMI-TCAT.
 
 Resource: http://«hostname»/api/querybin.php/«binName»/tweets
 
@@ -95,7 +118,16 @@ Query parameters:
   parameter is not specifed, it is as if the timestamp of the latest
   tweet is specified. See timestamp syntax below.
 
+- `export`: optional query parameter to set representation to either
+  'csv' or 'tsv'. Useful when using a Web browser where the HTTP Accept
+  header cannot be set.
+
 If neither `startdate` nor `enddate` is specifed, all tweets are included.
+
+Other values for HTTP Accept header:
+
+- text/csv - export selected tweets in Comma Separated Values format.
+- text/tab-separated-values - export selected tweets in TSV format.
 
 ### Purge tweets
 
@@ -186,4 +218,3 @@ For example, as the enddate::
 - 2016-03-14Z is 2016-03-14T23:59:59+00:00
 - 2016-03Z is 2016-03-31T23:59:59+00:00
 - 2016Z is 2016-12-31T23:59:59+00:00
-
