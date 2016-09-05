@@ -4,6 +4,8 @@
 
 [Upgrading TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT)
 
+[API](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/API)
+
 [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ)
 
 [Change log](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Change-log)
