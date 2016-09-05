@@ -64,6 +64,10 @@ For example, on the machine where DMI-TCAT is installed, run:
 The "--help" command line provides a description of the available
 command line options.
 
+In most cases, the output from the command line is the same as
+the plain text representation.
+
+
 ## API functions
 
 ### API version
@@ -96,7 +100,7 @@ Operation: GET
 
 ### Query bin tweets
 
-Warning: the information returned is different between JSON/HTML and CSV/TSV representations.
+Warning: the information returned is different between JSON/HTML and CSV/TSV representations. This design "flaw" might be fixed in the future.
 
 In JSON or HTML representations, shows the number of tweets in the selected time period (or all tweets, if no
 time period is specified).
@@ -138,7 +142,7 @@ since it is not compacted. But additional captures will not increase
 the size of the database on disk until the freed up space has been
 reused.
 
-Resource: http://«hostname»/api/querybin.php/<binName»/tweets
+Resource: http://«hostname»/api/querybin.php/«binName»/tweets
 
 Operation: DELETE
 
