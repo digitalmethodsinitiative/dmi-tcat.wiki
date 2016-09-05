@@ -151,7 +151,7 @@ Resource: http://«hostname»/api/querybin.php/«binName»/tweets
 Operation: DELETE
 
 Note: since standard Web browsers do not support the DELETE method,
-alternatively a POST request with the `action=purge-tweets` query
+alternatively a POST request with the `action=tweet-purge` query
 parameter can be used.
 
 Query parameters:
