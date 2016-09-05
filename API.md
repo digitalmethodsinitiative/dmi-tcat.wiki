@@ -126,7 +126,11 @@ Query parameters:
   'csv' or 'tsv'. Useful when using a Web browser where the HTTP Accept
   header cannot be set.
 
-If neither `startdate` nor `enddate` is specifed, all tweets are included.
+The time duration specified by `startdate` and/or `enddate` includes tweets which
+have timestamps equal to those times. If only `startdate` is specified, tweets
+equal to or after that time are included. If only `enddate` is specified, tweets
+from the beginning of capture up to and including that time are included.
+If neither `startdate` nor `enddate` is specifed, all captured tweets are included.
 
 Other values for HTTP Accept header:
 
