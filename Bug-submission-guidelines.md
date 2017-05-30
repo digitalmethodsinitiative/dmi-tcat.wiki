@@ -14,7 +14,7 @@ Some bugs are known, some feature requests have already been made. Please browse
 
 Your bug may have already been fixed in the most recent version of TCAT. Follow the instructions on the [upgrade page](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT) to ensure you have the latest TCAT version. Do not forget to run the database upgrade script in common/upgrade.php as well.
 
-## Do you have 
+## Is your server functioning properly? 
 
 Most of the times, a server error causes TCAT malfunctions. Did you recently experience a server crash? In that case, your database server may have been corrupted and needs a (manual) repair. Inspect at least /var/logs/mysql/error.log and /var/log/syslog before submitting a bug report. If these log files contain errors, it is very likely your problem is not caused by a bug in TCAT itself.
 
