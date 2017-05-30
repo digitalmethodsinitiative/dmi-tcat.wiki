@@ -1,6 +1,6 @@
 ## Before submitting bugs, please read the following instructions
 
-They are very important for your questions and issues to be resolved timely, or at all. We are happy to improve DMI-TCAT, but are not a helpdesk. We cannot answer questions which are not directly related to TCAT. Reading through these guidelines potentially helps you diagnose your issue yourself.
+They are very important for your questions and issues to be resolved timely, or at all. We are happy to improve DMI-TCAT, but are not a helpdesk. We cannot answer questions which are not directly related to TCAT.
 
 ## Are you sure this is a bug?
 
