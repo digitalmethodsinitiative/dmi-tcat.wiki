@@ -27,7 +27,7 @@ When you file a bug report, please include the following information:
 * a clear description of the problem, i.e. what you expected and what you got
 * the final fragment of Apache log file: `/var/logs/apache2/error.log`
 * the final fragments of _all_ log files in the following directory: `/var/www/dmi-tcat/logs/`
-* when applicable, a screenshot which shows the unexpected output on the browser
+* when applicable, a screenshot which shows the unexpected output in the browser
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
 
