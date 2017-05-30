@@ -31,4 +31,4 @@ When you file a bug report, please include the following information:
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
 
-Do **not** include personal credentials, such as e-mail addresses, URLs or Twitter API keys in the information you attach!
+Do **not** include personal credentials, such as usernames, passwords, URLs or Twitter API keys in the information you attach!
