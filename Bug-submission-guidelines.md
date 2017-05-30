@@ -1,11 +1,11 @@
-## Before submitting bugs, please read the following instructions first
+## Before submitting bugs, please read the following instructions
 
 They are very important for your questions and issues to be resolved timely, or at all.
 
 ## Are you sure this is a bug?
 
 If your question is related to the interface or to the analysis & capture functions, please read the [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ) first.
-FAQ
+
 ## Are you sure this is not an open issue?
 
 Some bugs are known, some feature requests have already been made. Please browse or search the existing issues first.
