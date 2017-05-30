@@ -1,6 +1,6 @@
 ## Before submitting bugs, please read the following instructions
 
-They are very important for your questions and issues to be resolved timely, or at all.
+They are very important for your questions and issues to be resolved timely, or at all. We are happy to improve DMI-TCAT, but are not a helpdesk. We cannot answer questions which are not directly related to TCAT. Reading through these guidelines potentially helps you diagnose your issue yourself.
 
 ## Are you sure this is a bug?
 
@@ -31,4 +31,6 @@ When you file a bug report, please include the following information:
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
 
-Do **not** include personal credentials, such as usernames, passwords, URLs or Twitter API keys in the information you attach!
+Do **not** include personal credentials, such as usernames, passwords, URLs or Twitter API keys in the information you attach! Sometimes the **log** files may include information you shouldn't share, therefore, it is important you read through them.
+
+Studying the log files may also help you identify the problem by yourself.
