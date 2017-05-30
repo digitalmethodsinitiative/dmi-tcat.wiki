@@ -8,7 +8,7 @@
 
 [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ)
 
-[Bug submission](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Bug-submission-guidelines)
+[Bug submission guidelines](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Bug-submission-guidelines)
 
 [Change log](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Change-log)
 
