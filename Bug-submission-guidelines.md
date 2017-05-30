@@ -31,6 +31,6 @@ When you file a bug report, please include the following information:
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
 
-Do **not** include personal credentials, such as usernames, passwords, URLs or Twitter API keys in the information you attach! Sometimes the **log** files may include information you shouldn't share, therefore, it is important you read through them.
+Do **not** include personal credentials, such as usernames, passwords, URLs or Twitter API keys in the information you attach! Sometimes the **log files** may include information you shouldn't share, therefore, it is important you read through them.
 
 Studying the log files may also help you identify the problem by yourself.
