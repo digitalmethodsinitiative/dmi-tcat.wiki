@@ -16,17 +16,17 @@ Your bug may have already been fixed in the most recent version of TCAT. Follow 
 
 ## Is your server functioning properly? 
 
-Most of the times, a server error causes TCAT malfunctions. Did you recently experience a server crash? In that case, your database server may have been corrupted and needs a (manual) repair. Inspect at least /var/logs/mysql/error.log and /var/log/syslog before submitting a bug report. If these log files contain errors, it is very likely your problem is not caused by a bug in TCAT itself.
+Most of the time, a server error causes TCAT malfunctions. Did you recently experience a server crash? In that case, your database server may have been corrupted and needs a (manual) repair. Inspect at least `/var/logs/mysql/error.log`, the kernel log (using the `dmesg` command as root) and `/var/log/syslog` before submitting a bug report. If these log files contain errors, it is very likely your problem is not caused by a bug inside TCAT itself.
 
-Also, check if your system time is correct. The Twitter API denies requests from machines which have an improperly configured clock.
+Also, check if your system clock time is correct. The Twitter API denies requests from machines which have an improperly configured clock.
 
 ## How to file an issue
 
 When you file a bug report, please include the following information:
 
 * a clear description of the problem, i.e. what you expected and what you got
-* the final fragment of Apache log file: /var/logs/apache2/error.log
-* the final fragments of all log file in: /var/www/dmi-tcat/logs/
+* the final fragment of Apache log file: `/var/logs/apache2/error.log`
+* the final fragments of all log file in: `/var/www/dmi-tcat/logs/`
 * when applicable, a screenshot which shows the unexpected output on the browser
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
