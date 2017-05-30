@@ -1,18 +1,24 @@
-# Before submitting bugs, please read the following instructions first
+## Before submitting bugs, please read the following instructions first
 
 They are very important for your questions and issues to be resolved timely, or at all.
 
 ## Are you sure this is a bug?
 
-If your question is related to the interface or to the analysis & capture functions, please read the FAQ first.
-
+If your question is related to the interface or to the analysis & capture functions, please read the [FAQ](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/FAQ) first.
+FAQ
 ## Are you sure this is not an open issue?
 
 Some bugs are known, some feature requests have already been made. Please browse or search the existing issues first.
 
 ## Are you sure you are using the most recent TCAT version?
 
-Your bug may have already been fixed in the most recent version of TCAT. Follow the instructions on the upgrade page to ensure you have the latest TCAT version. Do not forget to run the database upgrade script in common/upgrade.php as well.
+Your bug may have already been fixed in the most recent version of TCAT. Follow the instructions on the [upgrade page](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT) to ensure you have the latest TCAT version. Do not forget to run the database upgrade script in common/upgrade.php as well.
+
+## Do you have 
+
+Most of the times, a server error causes TCAT malfunctions. Did you recently experience a server crash? In that case, your database server may have been corrupted and needs a (manual) repair. Inspect at least /var/logs/mysql/error.log and /var/log/syslog before submitting a bug report. If these log files contain errors, it is very likely your problem is not caused by a bug in TCAT itself.
+
+Also, check if your system time is correct. The Twitter API denies requests from machines which have an improperly configured clock.
 
 ## How to file an issue
 
