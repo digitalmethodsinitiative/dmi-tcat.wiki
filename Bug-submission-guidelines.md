@@ -26,9 +26,9 @@ When you file a bug report, please include the following information:
 
 * a clear description of the problem, i.e. what you expected and what you got
 * the final fragment of Apache log file: `/var/logs/apache2/error.log`
-* the final fragments of all log file in: `/var/www/dmi-tcat/logs/`
+* the final fragments of _all_ log files in the following directory: `/var/www/dmi-tcat/logs/`
 * when applicable, a screenshot which shows the unexpected output on the browser
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
 
-Do not include personal credentials, such as e-mail addresses, URLs or Twitter API keys in the information you attach!
+Do **not** include personal credentials, such as e-mail addresses, URLs or Twitter API keys in the information you attach!
