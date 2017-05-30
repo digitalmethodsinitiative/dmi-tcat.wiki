@@ -16,7 +16,7 @@ Your bug may have already been fixed in the most recent version of TCAT. Follow 
 
 ## Is your server functioning properly? 
 
-Most of the time, a server error causes TCAT malfunctions. Did you recently experience a server crash? In that case, your database server may have been corrupted and needs a (manual) repair. Inspect at least `/var/logs/mysql/error.log`, the kernel log (using the `dmesg` command as root) and `/var/log/syslog` before submitting a bug report. If these log files contain errors, it is very likely your problem is not caused by a bug inside TCAT itself.
+Most of the time, a server error causes TCAT malfunctions. Did you recently experience a server crash? In that case, your database table may have been corrupted and need a (manual) repair. Inspect at least `/var/logs/mysql/error.log`, the kernel log (using the `dmesg` command as root) and `/var/log/syslog` before submitting a bug report. If these log files contain errors, it is very likely your problem is not caused by a bug inside TCAT itself.
 
 Also, check if your system clock time is correct. The Twitter API denies requests from machines which have an improperly configured clock.
 
