@@ -180,7 +180,7 @@ See our [upgrade guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wik
 
 ### My capture has stoppped and/or I am getting a blank screen
 
-There could be many different reasons for your TCAT installation to stop functioning. Many of those may be related to server operation. Please read our [guidelines](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Bug-submission-guidelines) for investigating and reporting on TCAT issues.
+There could be many different reasons for your TCAT installation to stop functioning. Many of those may be related to server operation. Please read our [guidelines](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Bug-submission-guidelines) for investigating and reporting on TCAT issues before contacting us.
 
 ### Where can I learn more about DMI-TCAT?
 
