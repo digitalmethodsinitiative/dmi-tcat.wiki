@@ -22,9 +22,9 @@ At the minimum, perform the following diagnostics before filing an issue:
 
  * Is your MySQL server running nominally? Inspect `/var/logs/mysql/errror.log`. If you see any messages on crashed tables, read MySQL's instruction on [repairing](https://dev.mysql.com/doc/refman/5.7/en/rebuilding-tables.html) tables.
 
- * Has your server ran out of disk space (use Linux command: `df -h` to investigate this). Obviously, TCAT will fail completely when your disk space has ran out.
+ * Has your server ran out of disk space (use Linux command: `df -h` to investigate this)? Obviously, TCAT will fail completely when your disk space has ran out.
 
- * Do you have sufficient memory? Your system logs and/or the Apache2 error logs (`/var/logs/apache2/error.log`) will contain messages about memory exhaustion. Reduce your query bin sizes, or add memory to your machine.
+ * Do you have sufficient memory? Your system logs and/or the Apache2 error logs (`/var/logs/apache2/error.log`) will contain messages about memory exhaustion. Reduce your query bin sizes or add memory to your machine.
 
  * Is your system clock time correct? The Twitter API denies requests from machines which have an improperly configured clock.
 
