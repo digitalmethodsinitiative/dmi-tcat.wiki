@@ -16,15 +16,15 @@ Your bug may have already been fixed in the most recent version of TCAT. Follow 
 
 ## Is your server functioning properly? 
 
-Most of the time, a server error causes TCAT malfunctions. There could be too many causes to enumerate, but we ask users to verify this as much as possible. Inspect at least `/var/logs/mysql/error.log`, the kernel log (using the `dmesg` command as root) and `/var/log/syslog` before submitting a bug report. If these log files contain errors, or if you recently experienced a server crash, it is very likely your problem is not caused by a bug inside TCAT itself.
+Most of the time, a server error causes TCAT malfunctions. There are too many causes to enumerate, but we ask users to verify this as much as possible. Inspect at least `/var/logs/mysql/error.log`, the kernel log (using the `dmesg` command as root) and `/var/log/syslog` before submitting a bug report. If these log files contain errors, or if you recently experienced a server crash, it is very likely your problem is not caused by a bug inside TCAT itself.
 
-At the minimum, perform the following diagnostics before filing an issue:
+Before filing an issue, perform the following diagnostics:
 
  * Is your MySQL server running nominally? Inspect `/var/logs/mysql/errror.log`. If you see any messages on crashed tables, read MySQL's instruction on [repairing](https://dev.mysql.com/doc/refman/5.7/en/rebuilding-tables.html) tables.
 
- * Has your server ran out of disk space (use Linux command: `df -h` to investigate this)? Obviously, TCAT will fail completely when your disk space has ran out.
+ * Has your server run out of disk space (use Linux command: `df -h` to investigate this)? Obviously, TCAT will fail completely when your disk space has ran out. Once you freed up disk space, restart mysql and apache and inspect whether any mysql tables have crashed.
 
- * Do you have sufficient memory? Your system logs and/or the Apache2 error logs (`/var/logs/apache2/error.log`) will contain messages about memory exhaustion. Reduce your query bin sizes or add memory to your machine.
+ * Do you have sufficient memory? Your system logs and/or the Apache2 error logs (`/var/logs/apache2/error.log`) may contain messages about memory exhaustion. Reduce your query bin sizes or add memory to your machine when you encounter such a message.
 
  * Is your system clock time correct? The Twitter API denies requests from machines which have an improperly configured clock.
 
