@@ -26,7 +26,7 @@ Before filing an issue, perform the following diagnostics:
 
  * Do you have sufficient memory? Your system logs and/or the Apache2 error logs (`/var/logs/apache2/error.log`) may contain messages about memory exhaustion. Reduce your query bin sizes or add memory to your machine when you encounter such a message.
 
- * Is your system clock time correct? The Twitter API denies requests from machines which have an improperly configured clock.
+ * Is your system clock time correct? The Twitter API denies requests from machines which have an improperly configured clock. Check the date with the `date` command. To sync the server time automatically, follow the instructions [here](https://help.ubuntu.com/lts/serverguide/NTP.html) - from the section 'installation' onwards.
 
 ## How to file an issue
 
