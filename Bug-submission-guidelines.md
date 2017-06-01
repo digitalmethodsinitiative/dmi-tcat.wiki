@@ -20,7 +20,7 @@ Most of the time, a server error causes TCAT malfunctions. There are too many ca
 
 Before filing an issue, perform the following diagnostics:
 
- * Is your MySQL server running nominally? Inspect `/var/logs/mysql/errror.log`. If you see any messages on crashed tables, read MySQL's instruction on [repairing](https://dev.mysql.com/doc/refman/5.7/en/rebuilding-tables.html) tables.
+ * Is your MySQL server running normally? Inspect `/var/logs/mysql/errror.log`. If you see any messages on crashed tables, read MySQL's instruction on [repairing](https://dev.mysql.com/doc/refman/5.7/en/rebuilding-tables.html) tables.
 
  * Has your server run out of disk space (use Linux command: `df -h` to investigate this)? Obviously, TCAT will fail completely when your disk space has ran out. Once you freed up disk space, restart mysql and apache and inspect whether any mysql tables have crashed.
 
