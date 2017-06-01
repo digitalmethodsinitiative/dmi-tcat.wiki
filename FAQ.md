@@ -178,7 +178,7 @@ Yes, ofcourse you can. Just choose either a Debian or a Ubuntu installation imag
 
 See our [upgrade guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT).
 
-## My capture has stoppped and/or I am getting a blank screen
+### My capture has stoppped and/or I am getting a blank screen
 
 There could be many different reasons for your TCAT installation to stop functioning. Many of those may be related to server operation. Please read our [guidelines](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Bug-submission-guidelines) for investigating and reporting on TCAT issues.
 
