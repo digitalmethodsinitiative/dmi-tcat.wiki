@@ -36,6 +36,10 @@ When you file a bug report, please include the following information:
 * the final fragment of Apache log file: `/var/logs/apache2/error.log`
 * the final fragments of _all_ log files in the following directory: `/var/www/dmi-tcat/logs/`
 * when applicable, a screenshot which shows the unexpected output in the browser
+* what server OS are your running? (Debian/Ubuntu/CentOS ..)?
+* what version of PHP are you using?
+* what is your TCAT version (`cd /var/www/dmi-tcat/ && (git log | head -n 1)`)
+* what is your TCAT branch (`cd /var/www/dmi-tcat/ && (git branch | grep '*')`)
 
 The directories mentioned above are the Debian/Ubuntu defaults, but they may vary per operating systems and installation.
 
