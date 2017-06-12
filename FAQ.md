@@ -116,7 +116,17 @@ Often, a subset of your tweets can no longer be retrieved from Twitter (the outp
 
 See the import and export scripts in `dmi-tcat/helpers`.
 
-The export script requires two arguments. The first one is the name of your query bin, the second one is either 'structure' or 'all'. 'all' will export query phrases AND data, 'structure' will export only the queries (e.g. track keywords or user ids). To export data run e.g. `php export.php flowers all`.
+Export queries and data for all query bins in TCAT.
+The export script can either export just the queries or both the queries and the data from the bins. 
+`-a` will export query phrases AND data, `-s` will export only the queries (e.g. track keywords or user ids). The default is to export both query phrases AND data. 
+
+* export data from all bins run e.g. `php export.php -a`.
+* export structure (i.e. queries only, no data) for all query bins in TCAT use `php export.php -s`
+
+You can also list the bins you want to export, for example use `php export.php foobar` to export queries and data for the query bin "foobar".  To export multiple specified bins list them with spaces between them like this: 
+`export.php foo bar baz`
+
+By default the export is saved in the "analysis/cache" directory under the DMI-TCAT install directory (usually: /var/www/dmi-tcat), but the output file can be specified by using `-o` like this: `php export.php -o myexportfile.sql.gz`
 
 The import script requires just one argument; the file location of your export dump, ending with .gz. To import data run e.g. `php import.php flowers.gz2`.
 
@@ -172,13 +182,13 @@ See our [installation guide](https://github.com/digitalmethodsinitiative/dmi-tca
 
 ### Can I run/install TCAT on Amazon EC2
 
-Yes, ofcourse you can. Just choose either a Debian or a Ubuntu installation image and run the appropriate auto-installation script as describe in the [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide/). Pay special attention to Security Groups however. Amazon firewalls the HTTP (webtraffic) port by default. You have to explicitely open the HTTP port in the Amazon interface.
+Yes, of course you can. Just choose either a Debian or a Ubuntu installation image and run the appropriate auto-installation script as describe in the [installation guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Installation-Guide/). Pay special attention to Security Groups however. Amazon firewalls the HTTP (webtraffic) port by default. You have to explicitly open the HTTP port in the Amazon interface.
 
 ### How can I upgrade DMI-TCAT?
 
 See our [upgrade guide](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Upgrading-TCAT).
 
-### My capture has stoppped and/or I am getting a blank screen
+### My capture has stopped and/or I am getting a blank screen
 
 There could be many different reasons for your TCAT installation to stop functioning. Many of those may be related to server operation. Please read our [guidelines](https://github.com/digitalmethodsinitiative/dmi-tcat/wiki/Bug-submission-guidelines) for investigating and reporting on TCAT issues before contacting us.
 
