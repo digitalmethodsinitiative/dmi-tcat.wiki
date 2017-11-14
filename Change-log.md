@@ -1,5 +1,16 @@
 # Change Log
 
+## 2017-11-14 commit [#a4e0665](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/a4e0665d0142c3fc5c5750f1ad6f1829e4994938)
+
+Amongst various smaller fixes, this update replaces all old MySQL code in the analysis front-end with PDO function equivalents. This means TCAT is now fully PHP 7 compatible. If you are not using PHP 7 yet, you may switch to get some performance improvements. There are three caveats to upgrading to PHP 7 in relation to TCAT.
+
+- You may need  to increase the memory_limit parameter in config.php - The MySQL PDO library forces us to buffer more things which increases the memory footprint for certain modules
+- If you see PHP errors related to collation, this may we be fixed by 1) upgrading your MySQL server to a recent version. 2) running the common/upgrade.php script and execute steps which relate to the UTF8MB4 character set. Try updating all your tables.
+- If you are using GEO functions and are planning to switch to PHP 7 you'll probably need to build the PHP-GEOS packages from source. Most operating systems do not yet contain the new packages. Our auto-installer handles this and you can use it as inspiration, but we can't provide support for building the package.
+
+### Added
+
+- Full support for PHP 7.0
 
 ## 2016-07-27 - commit [#993f4fd](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/993f4fd334bc38b25aeebbf21dae142bf05d5426)
 
