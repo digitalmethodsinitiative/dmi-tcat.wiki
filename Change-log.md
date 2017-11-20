@@ -1,5 +1,13 @@
 # Change Log
 
+## 2017-11-20 commit [#1ca67b0](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/1ca67b0598dafe30be37b88f9964c6918eb4fc8d)
+
+This upgrade adds support for 280 character tweets in bins. In order to convert your existing bins into bins supporting 280 characters, you'll need to run the common/upgrade.php script. Unless you are allowing automatic upgrades in the background, in which case the bins will be automatically converted. Please note upgrading may take some time but it should not block capture.
+
+### Added
+
+- Support for 280 characters tweets
+
 ## 2017-11-14 commit [#a4e0665](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/a4e0665d0142c3fc5c5750f1ad6f1829e4994938)
 
 Amongst various smaller fixes, this update replaces all old MySQL code in the analysis front-end with PDO function equivalents. This means TCAT is now fully PHP 7 compatible. If you are not using PHP 7 yet, you may switch to get some performance improvements. There are three caveats to upgrading to PHP 7 in relation to TCAT.
