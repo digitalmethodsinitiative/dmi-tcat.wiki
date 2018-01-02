@@ -14,12 +14,12 @@ An install script is available to automate the process of installing and configu
 
 - Twitter API credentials (these can be obtained from <https://apps.twitter.com>);
 - One of the following Linux distributions:
-    - Ubuntu 15.10 (recommended), 15.04 or 14.04 (Notice: 16.04 is currently **NOT** supported due to PHP 7 incompatibility)
+    - Ubuntu 16.04 (recommended) or 14.04
     - Debian 8.x
 
 It has been designed to run on a new installation of Linux. The script will install all dependencies and make all appropriate configuration changes. It downloads and installs MySQL/MariaDB, PHP and the Apache Web Server. Therefore, it is designed to work on a system that does not yet have those components.
 
-**Note for Ubuntu:** the install script is not supported on Ubuntu 16.04, because TCAT does not yet work with PHP 7. The search on geographic boundaries is only available in Ubuntu 15.04 or 15.10, because 14.04 does not have MySQL 5.6 and the necessary PHP libraries. 
+The search on geographic boundaries is only available in Ubuntu 15.04 or 15.10, because 14.04 does not have MySQL 5.6 and the necessary PHP libraries. 
 
 ### Instructions
 
