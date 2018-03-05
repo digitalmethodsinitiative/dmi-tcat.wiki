@@ -1,5 +1,9 @@
 # Change Log
 
+## 2018-3-5 commit [#8fed5e2](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/8fed5e26f447613f86fa337312e477a1e0aabe97)
+
+This upgrade replaces the Python version of the URL expander with a PHP based one. A new configuration parameter is added to the main configuration file: `ENABLE_URL_EXPANDER` (see config.php.example)
+
 ## 2017-11-20 commit [#1ca67b0](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/1ca67b0598dafe30be37b88f9964c6918eb4fc8d)
 
 This upgrade adds support for 280 character tweets in bins. In order to convert your existing bins into bins supporting 280 characters, you'll need to run the common/upgrade.php script. Unless you are allowing automatic upgrades in the background, in which case the bins will be automatically converted. Please note upgrading may take some time but it should not block capture.
