@@ -1,5 +1,10 @@
 # Change Log
 
+## 2018-9-25 commit [#85504de](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/85504ded7fc9ad0274f8e977d23e80e2961d8ac3)
+
+This upgrade fixes issue [#329](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/329). Retweets were dropped if length > 140 characters and the tracking keywords
+were found in the text after those first 140 characters. This issue existed from approximately 1st of November 2017 till 25th of September 2018. No database upgrade is required. The patch should become active after you've visited your /capture URL once.
+
 ## 2018-3-5 commit [#8fed5e2](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/8fed5e26f447613f86fa337312e477a1e0aabe97)
 
 This upgrade replaces the Python version of the URL expander with a PHP based one. A new configuration parameter is added to the main configuration file: `ENABLE_URL_EXPANDER` (see config.php.example)
