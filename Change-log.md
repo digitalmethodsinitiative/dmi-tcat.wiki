@@ -1,5 +1,11 @@
 # Change Log
 
+## 2018-12-21 commit [#686e258](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/686e2580674f9655c7aabb262c38fbfe2e4c4ce9)
+
+This upgrade fixes issue [#339](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/329) were bins could capture tweets with partial matches.
+
+In addition, a new debugging option was added which allows producing a JSON dump of the capture stream. 
+
 ## 2018-9-25 commit [#85504de](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/85504ded7fc9ad0274f8e977d23e80e2961d8ac3)
 
 This upgrade fixes issue [#329](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/329). Retweets were dropped if length > 140 characters and the tracking keywords
