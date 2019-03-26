@@ -14,12 +14,12 @@ An install script is available to automate the process of installing and configu
 
 - Twitter API credentials (these can be obtained from <https://apps.twitter.com>);
 - One of the following Linux distributions:
-    - Ubuntu 16.04 (recommended) or 14.04
-    - Debian 8.x
+    - Ubuntu 18.04 (recommended) (also works on 14.04, 15.04, 15.10, 16.04, 16.10, 17.04, 17.10)
+    - Debian 9.* (recommended) (also works on 8.*)
 
 It has been designed to run on a new installation of Linux. The script will install all dependencies and make all appropriate configuration changes. It downloads and installs MySQL/MariaDB, PHP and the Apache Web Server. Therefore, it is designed to work on a system that does not yet have those components.
 
-The search on geographic boundaries is only available in Ubuntu 16.04 because 14.04 does not have MySQL 5.6 and the necessary PHP libraries. 
+The search on geographic boundaries is only available from Ubuntu 16.04 up because earlier versions do not have MySQL 5.6 and the necessary PHP libraries. 
 
 ### Instructions
 
@@ -141,8 +141,6 @@ While capturing Twitter data from the streaming API does not need a lot of resou
  * posix
 * MySQL >= 5.5.3 (>= 5.6 if you would like to be able to search on GEO bounding polygon)
 * Functioning sendmail binary for mail reports
-
-Note: currently TCAT does not work with PHP 7.
 
 ### Database setup
 
