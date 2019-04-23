@@ -8,6 +8,10 @@ This upgrade adds support for the TokuDB storage engine, which will be installed
 
 - Support for the TokuDB storage engine
 
+### Remove
+
+- Auto-installer support for older Linux distributions. We will only provide an auto-installer for Debian stable and Ubuntu LTS from now on.
+
 ## 2018-12-21 commit [#686e258](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/686e2580674f9655c7aabb262c38fbfe2e4c4ce9)
 
 This upgrade fixes issue [#339](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/329) were bins could capture tweets with partial matches.
