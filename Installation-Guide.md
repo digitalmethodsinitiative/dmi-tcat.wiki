@@ -1,6 +1,6 @@
 ## Overview
 
-TCAT can be easily installed using the installation script. The script runs on Debian and Ubuntu Linux. For instructions on using the install script, see the [automated installation](#automated-installation) section.
+TCAT can be easily installed using the installation script. The script runs on Debian GNU/Linux 9.0 and Ubuntu 18.04. For instructions on using the install script, see the [automated installation](#automated-installation) section.
 
 TCAT can also be installed manually. This involves installing and configuring: a MySQL database for TCAT to use, a Web server to run the PHP scripts, and TCAT itself. For information about manual installation, see the [manual installation](#manual-installation) section.
 
@@ -14,12 +14,10 @@ An install script is available to automate the process of installing and configu
 
 - Twitter API credentials (these can be obtained from <https://apps.twitter.com>);
 - One of the following Linux distributions:
-    - Ubuntu 18.04 (recommended) (also works on 14.04, 15.04, 15.10, 16.04, 16.10, 17.04, 17.10)
-    - Debian 9.* (recommended) (also works on 8.*)
+    - Ubuntu 18.04
+    - Debian 9.*
 
 It has been designed to run on a new installation of Linux. The script will install all dependencies and make all appropriate configuration changes. It downloads and installs MySQL/MariaDB, PHP and the Apache Web Server. Therefore, it is designed to work on a system that does not yet have those components.
-
-The search on geographic boundaries is only available from Ubuntu 16.04 up because earlier versions do not have MySQL 5.6 and the necessary PHP libraries. 
 
 ### Instructions
 
@@ -123,7 +121,7 @@ Substitute "admin" for the login username (the default logins are named "admin" 
 
 ## Manual installation
 
-While DMI-TCAT's Web interface is easy to use for non-technical people, manually installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. DMI-TCAT has been tested on both Linux and OSX.
+While DMI-TCAT's Web interface is easy to use for non-technical people, manually installing DMI-TCAT currently requires you to have some knowledge of system administration via the command line. You should also be able to install and modify Apache and PHP and know how to administer MySQL. That said, DMI-TCAT has been tested on Linux, Windows and OS X.
 
 Clone the Git repository into your Web directory: `git clone --depth 1 https://github.com/digitalmethodsinitiative/dmi-tcat.git` or download a ZIP file from https://github.com/digitalmethodsinitiative/dmi-tcat/archive/master.zip
 
@@ -139,8 +137,15 @@ While capturing Twitter data from the streaming API does not need a lot of resou
  * Curl module
  * pcntl (make sure that pcntl is not disabled in your php.ini)
  * posix
-* MySQL >= 5.5.3 (>= 5.6 if you would like to be able to search on GEO bounding polygon)
+* MariaDB >= 10.1
+* TokuDB storage engine plugin
 * Functioning sendmail binary for mail reports
+
+### The TokuDB storage engine
+
+Since April 2019, new TCAT installations require MariaDB 10.1 or higher with the TokuDB plugin enabled. If, for some reason, you cannot enable the TokuDB plugin, you still have the option to use the older MyISAM engine by specifically configuring this in the `config.php` file (set `MYSQL_ENGINE_OPTIONS` to `ENGINE=MyISAM`). The configuration file allows you to experiment with different MySQL storage engines such as RocksDB or ARIA as well. Feel free to do so at your own risk, but we don't offer support for this on Github.
+
+There's one special caveat with using the TokuDB storage engine. You *must* disable Linux kernel Transparent HugePages (THP) permanently, i.e. via your Kernel boot parameters. You should search online for instructions on how to do this for your particular Linux distribution or study our automated installation script for inspiration. If you'r not using Linux, obviously this won't be necessary. 
 
 ### Database setup
 
