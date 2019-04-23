@@ -1,5 +1,9 @@
 # Change Log
 
+## 2019-04-23 commit [#775002cf](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/775002cfb01532c1eaf685969285204da9c18283)
+
+This upgrade adds support for the TokuDB storage engine, which will be installed and enabled on new TCAT installations by default. This enables greater performance and better crash recovery. The storage engine is now configurable in config.php. Existing TCAT installations will continue to function with the MyISAM storage engine, which is still supported. Instructions on how to upgrade your existing MyISAM bins to the different storage engine will follow.
+
 ## 2018-12-21 commit [#686e258](https://github.com/digitalmethodsinitiative/dmi-tcat/commit/686e2580674f9655c7aabb262c38fbfe2e4c4ce9)
 
 This upgrade fixes issue [#339](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/329) were bins could capture tweets with partial matches.
