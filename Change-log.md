@@ -8,7 +8,7 @@ This upgrade adds support for the TokuDB storage engine, which will be installed
 
 - Support for the TokuDB storage engine
 
-### Remove
+### Removed
 
 - Auto-installer support for older Linux distributions. We will only provide an auto-installer for Debian stable and Ubuntu LTS from now on.
 
