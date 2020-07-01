@@ -11,7 +11,7 @@ Our tool connects to Twitter using the [tmhOAuth](https://github.com/themattharr
 * you can capture a [one percent random sample](https://dev.twitter.com/docs/api/1.1/get/statuses/sample) of all tweets passing through Twitter. 
 * you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets containing specific keywords in real-time. 
 * you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets from specific [locations](https://dev.twitter.com/streaming/overview/request-parameters#locations) in real-time. 
-* You can [follow tweets](https://dev.twitter.com/docs/streaming-apis/parameters#follow) from a specified set of up to 5000 users
+* You can [follow tweets](https://developer.twitter.com/en/docs/tweets/filter-realtime/guides/basic-stream-parameters#track) from a specified set of up to 5000 users
 * you can [search for tweets](https://dev.twitter.com/docs/api/1.1/get/search/tweets) up to about a week old. (Keep in mind that the REST API explicitly [omits](https://dev.twitter.com/docs/using-search) an unknown percentage of tweets).
 * you can get the [last 3200 tweets for each user](https://dev.twitter.com/rest/reference/get/statuses/user_timeline) in a set
 * You can reconstruct a dataset from a list of ids and can export such a list as well. Along the same line, we provide import scripts for [yourTwapperKeeper](https://github.com/540co/yourTwapperKeeper) databases or a set of Twitter JSON files captured by other means (e.g. [streamR](http://cran.r-project.org/web/packages/streamR/)). 
