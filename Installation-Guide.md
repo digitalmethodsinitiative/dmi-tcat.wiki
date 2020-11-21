@@ -249,26 +249,14 @@ Make sure /var/www/dmi-tcat reflects your install location
 
 ### Expand URLs
 
-Many URLs in Twitter are shortened. In order to find the end point of a shortened URL we have made a Python script which parallelizes url following. 
+Many URLs in Twitter are shortened. In order to find the end point of a shortened URL we have made a PHP script which parallelizes url following. 
 
-First you'll have to make sure that you have the right Python modules:
-```
-# example for Debian based systems:
-sudo apt-get install libevent-dev
-sudo apt-get install python-all-dev
-sudo apt-get install python-mysqldb
-sudo sudo apt-get install python-setuptools
-easy_install greenlet
-easy_install gevent 
-sudo pip install requests
-```
-Then you can try out the script:
+First try out the script:
 ```
 cd /var/www/dmi-tcat/helpers/; python urlexpand.py
 ```
-When the script runs without import errors, kill it, and install a crontab which calls the script each hour:
-```0 * * * * (cd /var/www/dmi-tcat/helpers; sh urlexpand.sh)``` 
-(Make sure that /var/www/dmi-tcat reflects the location of your tcat installation).
+When the script runs without import errors, kill it, and enable it in the /var/www/dmi-tcat/config.php:
+```define('ENABLE_URL_EXPANDER', true);``` 
 
 ### Log rotation (optional)
 
