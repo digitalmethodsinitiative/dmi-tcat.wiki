@@ -8,12 +8,12 @@ We attempt to lower the barrier of entry to Twitter research by providing a free
 
 ### What kind of data can I capture?
 Our tool connects to Twitter using the [tmhOAuth](https://github.com/themattharris/tmhOAuth) library to retrieve tweets via both the streaming API and the REST API.
-* you can capture a [one percent random sample](https://dev.twitter.com/docs/api/1.1/get/statuses/sample) of all tweets passing through Twitter. 
-* you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets containing specific keywords in real-time. 
-* you can [track](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) tweets from specific [locations](https://dev.twitter.com/streaming/overview/request-parameters#locations) in real-time. 
+* you can capture a [one percent random sample](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/sample-realtime/overview) of all tweets passing through Twitter. 
+* you can [track](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/filter-realtime/overview) tweets containing specific keywords in real-time. 
+* you can [track](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/filter-realtime/overview) tweets from specific [locations](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/filter-realtime/guides/basic-stream-parameters#locations) in real-time. 
 * You can [follow tweets](https://developer.twitter.com/en/docs/tweets/filter-realtime/guides/basic-stream-parameters#track) from a specified set of up to 5000 users
-* you can [search for tweets](https://dev.twitter.com/docs/api/1.1/get/search/tweets) up to about a week old. (Keep in mind that the REST API explicitly [omits](https://dev.twitter.com/docs/using-search) an unknown percentage of tweets).
-* you can get the [last 3200 tweets for each user](https://dev.twitter.com/rest/reference/get/statuses/user_timeline) in a set
+* you can [search for tweets](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/search/overview) up to about a week old. (Keep in mind that the REST API explicitly [omits](https://developer.twitter.com/en/docs/twitter-api/search-overview) an unknown percentage of tweets).
+* you can get the [last 3200 tweets for each user](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/timelines/overview) in a set
 * You can reconstruct a dataset from a list of ids and can export such a list as well. Along the same line, we provide import scripts for [yourTwapperKeeper](https://github.com/540co/yourTwapperKeeper) databases or a set of Twitter JSON files captured by other means (e.g. [streamR](http://cran.r-project.org/web/packages/streamR/)). 
 
 ### What is a query bin and how can I formulate queries?
@@ -27,9 +27,9 @@ DMI-TCAT allows for three types of 'track' queries:
 
 1. a single word/hashtag. Consider that Twitter does not do partial matching on words, i.e. [twitter] will get tweets with [twitter], [#twitter] but not [twitteraddiction]
 2. two or more words: works like an AND operator, i.e. [global warming] will find tweets that have both [global] and [warming] in any position in the tweet, e.g. "life is global but not warming"
-3. exact phrases: ['global warming'] will get only tweets with the exact phrase. Beware, however that due to how the streaming API works, tweets are captured in the same way as in 2, but tweets that do not match the exact phrase are thrown away. This means that you will request many more tweets from the Twitter API than you will see in your query bin - thus increasing the possibility that you will hit a [rate limit](https://dev.twitter.com/docs/faq#6861). E.g. if you specify a query like ['are we'] all tweets matching both [are] and [we] are retrieved, while DMI-TCAT only retains those with the exact phrase ['are we'].
+3. exact phrases: ['global warming'] will get only tweets with the exact phrase. Beware, however that due to how the streaming API works, tweets are captured in the same way as in 2, but tweets that do not match the exact phrase are thrown away. This means that you will request many more tweets from the Twitter API than you will see in your query bin - thus increasing the possibility that you will hit a [rate limit](https://developer.twitter.com/en/docs/twitter-api/v1/rate-limits). E.g. if you specify a query like ['are we'] all tweets matching both [are] and [we] are retrieved, while DMI-TCAT only retains those with the exact phrase ['are we'].
 
-See the [track parameter documentation](https://dev.twitter.com/docs/streaming-apis/parameters#track) for how the Twitter streaming API matches keywords.
+See the [track parameter documentation](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/filter-realtime/guides/basic-stream-parameters#track) for how the Twitter streaming API matches keywords.
 
 You can track a maximum of 400 queries at the same time (for all query bins combined) and the total volume should never exceed 1% of global Twitter volume, at any specific moment in time.
 
@@ -37,7 +37,7 @@ Example bin: [globalwarming,global warming,’climate change’]
 
 #### User sample
 
-For a follow bin you can only specify a comma-separated list of user IDs, indicating the users whose Tweets should be captured. See the [follow parameter documentation](https://dev.twitter.com/docs/streaming-apis/parameters#follow) for what tweets will be collected using this method. Note that you can only follow a maximum of 5000 user ids at the same time (for all query bins combined). 
+For a follow bin you can only specify a comma-separated list of user IDs, indicating the users whose Tweets should be captured. See the [follow parameter documentation](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/filter-realtime/guides/basic-stream-parameters#follow) for what tweets will be collected using this method. Note that you can only follow a maximum of 5000 user ids at the same time (for all query bins combined). 
 
 Example bin: [1304933132,1286333395,856010760,381660841,381453862,224572743]
 
@@ -47,7 +47,7 @@ Returns a small random sample of all public statuses. The Tweets returned by the
 
 #### Location track
 
-DMI-TCAT allows you to track Tweets from one or multiple areas in the world. As specified by the [documentation](https://dev.twitter.com/streaming/overview/request-parameters#locations), the query has a strict format:
+DMI-TCAT allows you to track Tweets from one or multiple areas in the world. As specified by the [documentation](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/filter-realtime/guides/basic-stream-parameters#locations), the query has a strict format:
 
 * Each bounding box should be specified as a longitude and latitude pair, starting with the southwest corner of the bounding box. After the southwest corner comes the northeast corner. This makes four coordinates per area (sw lng, sw lat, ne lng, ne lat). Every coordinate is separated by a comma.
 * Track multiple areas by adding another set of four coordinates. Keep adding commas to your query. No other delimiters are required.
@@ -58,7 +58,7 @@ You can track a maximum of 25 geoboxes at the same time (for all query bins comb
 
 #### Search
 
-You can retrieve tweets up to 7 days ago via [Twitter's REST API](https://dev.twitter.com/docs/api/1.1/get/search/tweets). Note that not all tweets are made available via the REST API and that Twitter does not specify which tweets are dropped or why.
+You can retrieve tweets up to 7 days ago via [Twitter's REST API](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/search/overview). Note that not all tweets are made available via the REST API and that Twitter does not specify which tweets are dropped or why.
 
 To search tweets via DMI-TCAT, edit `capture/search/search.php` and fill in the `$bin_name` to reflect the query bin where you want to store your tweets. Next fill in the `$keywords` which you want to track (note that instead of specifying a comma separated list, in this script the keywords should be separated by `OR`). Now, make sure that in your `config.php` you have some extra Twitter API keys defined [here](https://github.com/digitalmethodsinitiative/dmi-tcat/blob/master/config.php.example#L69) (add them [in this format](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/29#issuecomment-46219003)). You can only do a limited amount of requests with one key. If you specify multiple keys, the script will take the next key when the former reached its limit. (4 additional keys seems to work fine).
 
@@ -68,7 +68,7 @@ You can search a maximum number of 10 keywords at a time. If you have more than 
 
 ### User timelines
 
-You can retrieve the latest 3200 tweets for a (set of) user(s) via [Twitter's REST API](https://dev.twitter.com/rest/reference/get/statuses/user_timeline).
+You can retrieve the latest 3200 tweets for a (set of) user(s) via [Twitter's REST API](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/timelines/overview).
 
 * Open an ssh connection to the server and open a console in [screen](http://www.rackaid.com/blog/linux-screen-tutorial-and-how-to/).
 * Make sure that in your `config.php` you have some extra Twitter API keys defined [here](https://github.com/digitalmethodsinitiative/dmi-tcat/blob/master/config.php.example#L69) (add them [in this format](https://github.com/digitalmethodsinitiative/dmi-tcat/issues/29#issuecomment-46219003)). You can only do a limited amount of requests with one key. If you specify multiple keys, the script will take the next key when the former reached its limit. (4 additional keys seems to work fine).
