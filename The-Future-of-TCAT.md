@@ -23,10 +23,5 @@ So long as the username and password are valid, the you should be able to use al
 4CAT can also interface directly with the TCAT MySQL database. This does require additional setup as the MySQL database does not allow remote connections.
 [You can find additional instructions here](https://github.com/digitalmethodsinitiative/4cat/tree/tcat-datasource/datasources/dmi-tcatv2#how-to-enable).
 
-# Plans for the future
-- Add additional 4CAT [Twitter specific processors](https://github.com/digitalmethodsinitiative/4cat/wiki/TCAT-4CAT-Comparison)
-- Add Twitter API v2 tracking to [4CAT Scrapers](https://github.com/digitalmethodsinitiative/4cat-scrapers)
-    - onepercent
-    - track
-    - follow
-- Make additional plans.
+# Streaming endpoints
+The use case of capturing tweets from a keyword or one percent sample stream, which TCAT is built around, is currently not supported by 4CAT. It will be in the future; work on this is on-going. We expect/hope to make this available in early 2023.   
